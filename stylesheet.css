@@ -53,7 +53,7 @@ section { padding: clamp(40px, 6svh, 90px) 0; scroll-margin-top: var(--nav); }
 .row h2 { margin: 0; } .row .icons { margin: 0; }
 .photo { display: block; width: 100%; }
 .photo img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; }
-#about .photo img { aspect-ratio: 5 / 6; object-position: 50% 55%; }
+#about .photo img { aspect-ratio: 5 / 6; object-position: 50% 90%; }
 figure { margin: 0; }
 figcaption { margin-top: 14px; font-weight: 700; font-size: 1.15rem; line-height: 1.45; color: var(--blue); text-wrap: balance; }
 footer { padding: 8px 20px 44px; text-align: center; }
@@ -120,7 +120,7 @@ dialog button { position: absolute; width: 56px; height: 56px; font-size: 2.2rem
   .two { grid-template-columns: 1fr 1fr; gap: clamp(32px, 4vw, 110px); }
   .two.show { grid-template-columns: 2fr 3fr; } .two.video { grid-template-columns: 3fr 2fr; } .two.chat { grid-template-columns: 2fr 5fr; }
   p { font-size: 1.15em; } .hello p { font-size: 1.6rem; } .two h2 { font-size: clamp(2.3rem, 4vw, 4.4rem); }
-  #about .photo img { aspect-ratio: auto; height: calc(var(--page) - 2 * clamp(40px, 6svh, 90px) - 4rem); object-position: 50% 47%; }
+  #about .photo img { aspect-ratio: auto; height: calc(var(--page) - 2 * clamp(40px, 6svh, 90px) - 4rem); object-position: 50% 58%; }
   #about div > p { font-size: 1.5rem; } #projects .half p:not(.award) { font-size: clamp(1.1rem, 1.5vw, 1.5rem); } #projects .half p:not(.award) { margin-bottom: 1.1em; } #projects h3 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); } #projects .award { margin: 0 0 1.6rem; }
   .team { position: relative; align-self: stretch; min-height: min(calc(var(--page) - 2 * clamp(40px, 6svh, 90px)), 46vw); } .team img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 70%; }
   .site img { max-height: calc(var(--page) - 5rem); object-fit: cover; object-position: top; }
