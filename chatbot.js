@@ -61,7 +61,7 @@
     met: ["We met on Instagram at the end of our high school senior year!"],
     contact: ['You can contact the real Pavan directly via LinkedIn or email.', [LINKEDIN, EMAIL]],
     hobbies: ["When I'm not building something, I'm powerlifting, hanging out with Nimbus, or playing on my PlayStation."],
-    liftstart: ["I wanted to be handsome. I wanted my wife to be attracted to me LOL"],
+    liftstart: ["I started powerlifting for my health, I was a pretty chubby kid growing up and never felt healthy. Being a powerlifter helped me get away from stressing out about the future which helped me relax and sleep. Because of this, I've stuck to powerlifting since!"],
     card: ["Capital One Venture X, you simply can't beat the 2x points on everything along with special offers that come by while using the card."],
     favlift: ["Deadlift."],
     food: ['Fried chicken.'],
