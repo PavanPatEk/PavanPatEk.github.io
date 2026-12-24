@@ -11,7 +11,7 @@ const actor = (g, x, y, size, draw) => { g.save(); g.translate(x, y); g.scale(si
 const hash = n => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s); };
 function drawStars(g, w, h, t) {
   g.fillStyle = '#fff1d6';
-  for (let i = 0, n = Math.min(170, w * h / 6500); i < n; i++) { g.globalAlpha = (.3 + .6 * hash(i * 3)) * (calm ? 1 : .7 + .3 * Math.sin(t * (1 + hash(i * 4)) + i)); const z = 1 + hash(i * 9) * 1.9; g.fillRect(hash(i) * w, hash(i * 5) * h, z, z); }
+  for (let i = 0, n = Math.min(420, w * h / 6500); i < n; i++) { g.globalAlpha = (.3 + .6 * hash(i * 3)) * (calm ? 1 : .7 + .3 * Math.sin(t * (1 + hash(i * 4)) + i)); const z = 1 + hash(i * 9) * 1.9; g.fillRect(hash(i) * w, hash(i * 5) * h, z, z); }
   g.globalAlpha = 1;
 }
 function drawRoad(g, w, top, tall, shift) {
@@ -41,7 +41,7 @@ function drawRoad(g, w, top, tall, shift) {
   function draw(ms) {
     if (visible && !document.documentElement.classList.contains('loading') || !draw.done) {
       draw.done = true;
-      const [g, w, h] = fit(c), t = ms / 1000, road = Math.max(84, h * .14), floor = h - road * .62, s = Math.max(1.25, Math.min(2.5, w / 520));
+      const [g, w, h] = fit(c), t = ms / 1000, road = Math.max(84, h * .14), floor = h - road * .62, s = Math.max(1.25, Math.min(Math.max(2.5, h / 340), w / 520));
       g.clearRect(0, 0, w, h);
       const r = Math.max(110, Math.min(w * .19, h * .34)), mx = w > 760 ? w * .77 : w * .72, my = w > 760 ? h * .44 : h * .66;
       g.fillStyle = '#16336b'; g.beginPath(); g.arc(mx, my, r * 1.28, 0, 7); g.fill();
