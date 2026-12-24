@@ -57,7 +57,7 @@ section { padding: clamp(40px, 6svh, 90px) 0; scroll-margin-top: var(--nav); }
 figure { margin: 0; }
 figcaption { margin-top: 14px; font-weight: 700; font-size: 1.15rem; line-height: 1.45; color: var(--blue); text-wrap: balance; }
 footer { padding: 8px 20px 44px; text-align: center; }
-.award { font-weight: 800; padding: 12px 18px; border: 2px solid var(--blue); border-radius: 16px; width: fit-content; line-height: 1.35; }
+.award { text-wrap: balance; font-weight: 800; padding: 12px 18px; border: 2px solid var(--blue); border-radius: 16px; width: fit-content; line-height: 1.35; }
 .photos img { height: 100%; object-fit: cover; border-radius: 18px; }
 .two.half { grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); }
 .team { display: block; width: 100%; } .team img { border-radius: 28px; }
