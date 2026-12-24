@@ -59,7 +59,7 @@ figcaption { margin-top: 14px; font-weight: 700; font-size: 1.15rem; line-height
 footer { padding: 8px 20px 44px; text-align: center; }
 .award { font-weight: 800; padding: 12px 18px; border: 2px solid var(--blue); border-radius: 16px; width: fit-content; line-height: 1.35; }
 .photos img { height: 100%; object-fit: cover; border-radius: 18px; }
-.two.half { grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.two.half { grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); }
 .team { display: block; width: 100%; } .team img { border-radius: 28px; }
 .strip { display: flex; gap: 16px; margin-top: 32px; padding: 6px 6px 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--blue) var(--panel); }
 .strip button { flex: none; scroll-snap-align: start; scroll-margin-left: 6px; } .strip img { width: auto; height: clamp(250px, 24vw, 56svh); border-radius: 18px; }
@@ -83,7 +83,7 @@ footer { padding: 8px 20px 44px; text-align: center; }
 
 .play { display: block; width: 100%; height: max(420px, calc(var(--page) - 12rem)); border: 0; border-radius: 24px; background: #0a1738; outline: 3px solid var(--panel); }
 .under { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 14px 0 0; max-width: none; }
-.tube { aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: var(--panel); color: var(--moon); display: grid; place-items: center; }
+.tube { aspect-ratio: 16 / 9; border: 4px solid var(--moon); border-radius: 24px; overflow: hidden; background: var(--panel); color: var(--moon); display: grid; place-items: center; }
 .tube iframe { width: 100%; height: 100%; border: 0; } .tube { position: relative; } .tube img { height: 100%; object-fit: cover; } .tube button { width: 100%; height: 100%; } .tube span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 24px; border-radius: 16px; background: var(--moon); color: var(--night); font: 1.25rem Lilita, sans-serif; white-space: nowrap; } .tube p { position: absolute; left: 16px; right: 16px; bottom: 16px; width: fit-content; margin: 0; padding: 8px 14px; border-radius: 12px; background: var(--night); }
 
 .photos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 28px 0; }
@@ -122,13 +122,14 @@ dialog button { position: absolute; width: 56px; height: 56px; font-size: 2.2rem
   .two.show { grid-template-columns: 2fr 3fr; } .two.video { grid-template-columns: 3fr 2fr; } .two.chat { grid-template-columns: 2fr 5fr; }
   p { font-size: 1.15em; } .hello p { font-size: 1.6rem; } .two h2 { font-size: clamp(2.3rem, 4vw, 4.4rem); }
   #about .photo img { aspect-ratio: auto; height: calc(var(--page) - 2 * clamp(40px, 6svh, 90px) - 4rem); object-position: 50% 47%; }
-  #about div > p { font-size: 1.5rem; }
-  .team img { height: min(calc(var(--page) - 12.5rem), 46vw); object-fit: cover; object-position: 50% 70%; }
+  #about div > p { font-size: 1.5rem; } #projects .half p:not(.award) { font-size: clamp(1.1rem, 1.5vw, 1.5rem); } #projects .half p:not(.award) { margin-bottom: 1.1em; } #projects h3 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); } #projects .award { margin: 0 0 1.6rem; }
+  .team { position: relative; align-self: stretch; min-height: min(calc(var(--page) - 2 * clamp(40px, 6svh, 90px)), 46vw); } .team img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 70%; }
   .site img { max-height: calc(var(--page) - 5rem); object-fit: cover; object-position: top; }
   .tube { aspect-ratio: auto; height: min(calc(var(--page) - 5rem), 34vw); }
   .two p { max-width: 68ch; } #game p { max-width: none; } figcaption { text-wrap: wrap; }
   .photos button { aspect-ratio: 1; }
 }
+@media (min-width: 801px) and (max-width: 1100px) { .two.half { grid-template-columns: 1fr; } .team { aspect-ratio: 3 / 2; } }
 @media (min-width: 1500px) { .movies { grid-template-columns: repeat(10, 1fr); } .face { font-size: 4rem; } }
 
 @media (max-width: 800px) {
