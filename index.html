@@ -7,8 +7,14 @@
   <meta name="description" content="Pavan Patel is an electrical and computer engineer, powerlifter, and corgi dad. See his projects: glasses that help blind users, the game Runaway Raccoon, and a handheld Pokémon battle.">
   <meta name="theme-color" content="#0a1738">
   <link rel="icon" type="image/png" href="images/site-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/app-icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pavan Patel">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=1a702cd1">
+  <link rel="stylesheet" href="stylesheet.css?v=2e799978">
   <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('loading');</script>
 </head>
 <body>
@@ -27,7 +33,10 @@
 
   <main>
     <section id="about"><div class="wrap two">
-      <button class="photo" data-full="images/nimbus-1.webp"><img src="images/nimbus-1-small.webp" alt="Pavan kneeling on a pier by the water with Nimbus"></button>
+      <figure>
+        <button class="photo" data-full="images/pavan-and-jessie.webp"><img src="images/pavan-and-jessie.webp" alt="Pavan and Jessie smiling in Vegas sweatshirts at a canyon overlook at sunset"></button>
+        <figcaption>I love being the most annoying person in the world to Jessie, my partner who helped me all throughout my life.</figcaption>
+      </figure>
       <div>
         <h2>About me</h2>
         <p>I'm Pavan Patel, an Electrical and Computer Engineering graduate from UT Austin. My background is in technical project management and software integration, and I love taking a project from an idea to something people can actually try.</p>
@@ -74,7 +83,7 @@
     </div></section>
 
     <section id="pokemon"><div class="wrap two video">
-      <div class="tube"><iframe src="https://www.youtube-nocookie.com/embed/_KXPqMFTtrc" title="Video: ECE 319K Pokémon Battle Simulation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="tube"><button id="playvideo"><img src="images/pokemon-video.webp" alt="The Pokémon battle game running on a small screen wired to a breadboard"><span>&#9654;&ensp;Play video</span></button><p id="novideo" role="status" hidden>Connect to the internet to watch the video.</p></div>
       <div>
         <h3 class="title">A Pokémon battle on a breadboard</h3>
         <p>I built this handheld battle game in C for my embedded systems class, with a partner. It runs on a small microcontroller wired up to a screen, buttons, and a speaker.</p>
@@ -97,6 +106,7 @@
           <a class="icon" href="https://www.tiktok.com/@nimbustailedcorgi" target="_blank" rel="noopener" aria-label="Nimbus on TikTok"><svg viewBox="0 0 16 16" aria-hidden="true">  <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg></a>
         </div></div>
       <div class="photos">
+      <button data-full="images/nimbus-1.webp"><img src="images/nimbus-1-small.webp" alt="Pavan kneeling on a pier by the water with Nimbus"></button>
       <button data-full="images/nimbus-2.webp"><img src="images/nimbus-2-small.webp" alt="Nimbus as a puppy on a wooden deck"></button>
       <button data-full="images/nimbus-3.webp"><img src="images/nimbus-3-small.webp" alt="Nimbus upside down on the floor"></button>
       <button data-full="images/nimbus-4.webp"><img src="images/nimbus-4-small.webp" alt="Nimbus smiling in the grass"></button>
@@ -123,12 +133,14 @@
     </div></section>
   </main>
 
+  <footer id="saved" role="status"></footer>
+
   <dialog id="viewer" aria-label="Photo"><img id="photo" src="images/nimbus-1-small.webp" alt="">
     <button id="close" aria-label="Close">&times;</button><button id="prev" aria-label="Previous photo">&#10094;</button><button id="next" aria-label="Next photo">&#10095;</button></dialog>
 
   <script src="characters.js?v=9b33a87b"></script>
   <script src="runaway-raccoon/config.js?v=8b20598e"></script>
   <script src="runaway-raccoon/leaderboard.js?v=2dbade2b"></script>
-  <script src="site.js?v=f2f49bc9"></script>
+  <script src="site.js?v=016856b0"></script>
 </body>
 </html>
