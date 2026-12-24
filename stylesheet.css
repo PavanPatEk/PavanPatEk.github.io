@@ -15,6 +15,7 @@ h2 { margin: 0 0 18px; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.0
 h3 { margin: 0 0 18px; font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.08; color: var(--blue); text-wrap: balance; }
 #stars { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100lvh; }
 p { margin: 0 0 16px; max-width: 60ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .btn { display: inline-block; padding: 13px 26px; border-radius: 16px; background: var(--moon); color: var(--night); font-size: 1.25rem; line-height: 1.2; text-decoration: none; transition: transform .15s; }
 .btn:hover { transform: translateY(-3px) rotate(-1deg); }
@@ -42,6 +43,12 @@ nav a[aria-current] { background: var(--moon); color: var(--night); }
 .hello > * { opacity: 0; }
 .ready .hello > * { opacity: 1; animation: pop .6s cubic-bezier(.2, 1.6, .4, 1) backwards; }
 .ready .hello > :nth-child(2) { animation-delay: .12s; } .ready .hello > :nth-child(3) { animation-delay: .24s; }
+.ready .hello > :nth-child(4) { animation-delay: .36s; }
+.hello .iam { font-size: clamp(1.5rem, 2.6vw, 2.1rem); white-space: nowrap; } #word { display: inline-block; font: 400 1.1em/1.15 Lilita, sans-serif; color: var(--blue); border-bottom: 3px solid currentColor; }
+#theme { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 10px 14px 10px 16px; border-radius: 16px; background: var(--panel); color: var(--moon); font: 400 1.2rem/1.2 Lilita, sans-serif; }
+#theme svg { width: 1.6rem; height: 1.6rem; fill: currentColor; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+#theme i { position: relative; width: 3.2rem; height: 1.8rem; border-radius: 1rem; background: var(--night); } #theme i::after { content: ""; position: absolute; top: .25rem; left: .25rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--moon); transition: transform .2s; }
+#theme[aria-checked=true] i::after { transform: translateX(1.4rem); }
 @keyframes pop { from { opacity: 0; transform: scale(.6) translateY(30px); } }
 
 /* Sections */
@@ -118,7 +125,7 @@ dialog button { position: absolute; width: 56px; height: 56px; font-size: 2.2rem
   main > section { min-height: var(--page); display: grid; align-content: center; }
   .two { grid-template-columns: 1fr 1fr; gap: clamp(32px, 4vw, 110px); }
   .two.show { grid-template-columns: 2fr 3fr; } .two.video { grid-template-columns: 3fr 2fr; } .two.chat { grid-template-columns: 2fr 5fr; }
-  p { font-size: 1.15em; } .hello p { font-size: 1.6rem; } .two h2 { font-size: clamp(2.3rem, 4vw, 4.4rem); }
+  p { font-size: 1.15em; } .hello p { font-size: 1.6rem; } .hello .iam { font-size: 2.2rem; } .two h2 { font-size: clamp(2.3rem, 4vw, 4.4rem); }
   #about .photo img { aspect-ratio: auto; height: calc(var(--page) - 2 * clamp(40px, 6svh, 90px) - 4rem); object-position: 50% 58%; }
   #about div > p { font-size: 1.5rem; } #projects .half p:not(.award) { font-size: clamp(1.1rem, 1.5vw, 1.5rem); } #projects .half p:not(.award) { margin-bottom: 1.1em; } #projects h3 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); } #projects .award { margin: 0 0 1.6rem; }
   .team { position: relative; align-self: stretch; min-height: min(calc(var(--page) - 2 * clamp(40px, 6svh, 90px)), 46vw); } .team img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 70%; }
@@ -133,7 +140,7 @@ dialog button { position: absolute; width: 56px; height: 56px; font-size: 2.2rem
 @media (max-width: 800px) {
   header { min-height: min(var(--page), 760px); }
   .hello { margin-top: 28px; padding-bottom: 0; }
-  .hello p { margin: 14px 0; }
+  .hello p { margin: 14px 0; } #theme { margin-top: 4px; }
   .two, .two.half, .two.video, .two.chat { grid-template-columns: minmax(0, 1fr); }
   nav { gap: 0; padding: 10px 4px; font-size: clamp(.8rem, 3.9vw, 1.08rem); }
   nav a { padding: 6px clamp(4px, 1.7vw, 11px); }
@@ -145,4 +152,15 @@ dialog button { position: absolute; width: 56px; height: 56px; font-size: 2.2rem
   .photos button:first-child { grid-column: 1 / -1; aspect-ratio: 1; } .photos button:first-child img { object-position: 50% 80%; }
   .movies { grid-template-columns: repeat(2, 1fr); }
 }
+/* Light mode: the sun version. Dark mode above is the default. */
+.light { color-scheme: light; --night: #ffd057; --panel: #fff0c4; --moon: #33101c; --blue: #6b0f1f; }
+.light #stars { background: linear-gradient(#ffd057, #ff9f45 50%, #f2694a); }
+.light nav { border-color: #ff9f45; } .light #loader { background: #ff9f45; }
+.light .road { background-color: #6a4a50; border-color: #ffe9b0; background-image: repeating-linear-gradient(90deg, #fff1d6 0 78px, transparent 78px 150px); }
+.light .chatbox { background: #ffdf8e; } .light #chatinput { background: #fffaf0; color: #33101c; } .light #chatinput::placeholder { color: #75505a; }
+.light :is(.btn, .me, #chatform button, .tube span, nav a[aria-current]) { color: #fff1d6; }
+.light #scoresbtn { background: #33101c; color: #fff1d6; outline-color: #33101c; } .light #scoresbtn:hover { outline-color: #fff1d6; }
+.light #scores .card { background: #fff3cf; color: #33101c; } .light #scoresclose { background: #ffd057; }
+.light .play { background: #ffcf4d; outline-color: #33101c; } .light .strip { scrollbar-color: #6b0f1f #ffe2a0; }
+.light #viewer { color: #fff1d6; } .light #viewer button { color: #33101c; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }

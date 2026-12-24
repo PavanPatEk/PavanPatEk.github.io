@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Runaway Raccoon</title>
-<meta name="claude:search" content="Runaway Raccoon is a side-scrolling endless runner game played in the browser. A raccoon with a green turtle shell and a blue bobble hat sprints across Paris rooftops under a blue night sky with stars and a big moon, past the Eiffel Tower; the player jumps gaps and chimneys, dives under signs and laundry, and grabs doughnuts for points while a corgi police officer named Nimbus chases. There is a double jump, and flying squirrels to avoid. Works with keyboard or touch and a leaderboard of player names and best scores.">
+<meta name="claude:search" content="Runaway Raccoon is a side-scrolling endless runner game played in the browser. A raccoon with a green turtle shell and a blue bobble hat sprints across Paris rooftops under a blue night sky with a big moon, or a yellow and orange daytime sky with a sun, past the Eiffel Tower; the player jumps gaps and chimneys, dives under signs and laundry, and grabs doughnuts for points while a corgi police officer named Nimbus chases. There is a double jump, and flying squirrels to avoid. Works with keyboard or touch and a leaderboard of player names and best scores.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1738">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -58,7 +58,12 @@ li.me{background:var(--coral);color:var(--ink)}
 @media(max-height:430px){.half{gap:6px}li{padding:1px 12px}.card{padding:12px 20px;gap:7px}#final{font-size:44px}h2{font-size:26px}}
 @media(max-width:600px){#menu{padding-top:calc(72px + env(safe-area-inset-top))}}
 html.embed,.embed body{overscroll-behavior:auto;touch-action:pan-y}.embed.playing,.embed.playing body,.embed.playing canvas{touch-action:none}
+.day{color-scheme:light}html.day,.day body{background:#ffcf4d}
+.day :is(h1,.tag,#score,#sub){color:#33101c;text-shadow:0 2px 0 rgba(255,244,204,.6)}
+.day :is(.card){background:#fff1d0;color:#33101c}.day li,.day .plain{background:#ffd98a;color:#33101c}.day li.me{background:var(--coral)}
+.day input{background:#fffaf0}.day :is(#over,#pause,#board){background:rgba(90,26,20,.45)}.day .card button:not(.go,.plain){background:#33101c;color:#fff1d6}
 </style>
+<script>try{if(localStorage.getItem('site-theme')==='light')document.documentElement.classList.add('day')}catch{}</script>
 </head>
 <body>
 <canvas id="c" aria-label="Runaway Raccoon game"></canvas>
@@ -369,6 +374,11 @@ function skyline(sh,col,win,base,min,max,bw){
     g.fillStyle=win;for(let a=0;a<4;a++)for(let b=0;b<6;b++)if(hash(i*31+a*7+b*13+bw)>.66)g.fillRect(x+w*(.14+a*.2),y+14+b*24,w*.09,11);
   }
 }
+// Day time: yellow, orange and red skies. The switch on the website turns it on and off.
+const DAY=[['#ffcf4d','#ffa53f','#f4703f','#d9553a','#a8353a'],['#ffc545','#ff9638','#ee5f3c','#cf4a38','#9a2e38'],['#ffd968','#ffb14a','#f98246','#de6040','#b03c3c']];
+let day=document.documentElement.classList.contains('day');
+const setDay=on=>{day=on;document.documentElement.classList.toggle('day',on);document.querySelector('meta[name=theme-color]').content=on?'#ffcf4d':'#0a1738'};
+window.setDay=setDay;setDay(day);addEventListener('storage',e=>{if(e.key==='site-theme')setDay(e.newValue==='light')});
 function tower(x,y,col,glow){
   g.save();g.translate(x,y);g.fillStyle=g.strokeStyle=col;
   for(const k of[-1,1]){g.beginPath();g.moveTo(k*70,0);g.quadraticCurveTo(k*30,-80,k*17,-150);g.quadraticCurveTo(k*6,-220,k*3,-300);g.lineTo(0,-300);g.lineTo(0,-168);g.lineTo(k*5,-150);g.quadraticCurveTo(k*14,-80,k*40,0);g.fill()}
@@ -378,12 +388,12 @@ function tower(x,y,col,glow){
   g.restore();
 }
 function building(r){
-  const h=H-OY-r.y+20,c=mix(WALL[r.c],'#122254',.36);
+  const h=H-OY-r.y+20,c=mix(WALL[r.c],day?'#ffd9a0':'#122254',day?.3:.36);
   g.fillStyle=c;g.fillRect(r.x,r.y,r.w,h);
   g.fillStyle='rgba(0,0,0,.2)';g.fillRect(r.x,r.y+16,r.w,8);g.fillRect(r.x+r.w-14,r.y+16,14,h);
   const n=Math.max(2,Math.floor((r.w-50)/62)),s=(r.w-40)/n;
   for(let a=0;a<n;a++)for(let b=0;b*66<h-50;b++){const x=r.x+20+a*s+(s-30)/2,y=r.y+46+b*66,q=hash(r.id*17+a*5+b*11);
-    box(g,x-3,y-3,36,44,3,'rgba(0,0,0,.25)');g.fillStyle=q>.62?'#ffd98a':q>.55?'#8fe3d8':'#16303c';g.fillRect(x,y,30,38);
+    box(g,x-3,y-3,36,44,3,'rgba(0,0,0,.25)');g.fillStyle=day?(q>.62?'#fff6da':q>.55?'#a5e6e0':'#6fb3c4'):q>.62?'#ffd98a':q>.55?'#8fe3d8':'#16303c';g.fillRect(x,y,30,38);
     g.fillStyle=c;g.fillRect(x+13.5,y,3,38);g.fillRect(x,y+17,30,3);g.fillStyle='#2b2430';g.fillRect(x-5,y+25,40,2.5);g.fillRect(x-5,y+39,40,2.5);for(let i=0;i<7;i++)g.fillRect(x-4+i*6.2,y+25,1.6,15)}
   box(g,r.x-7,r.y,r.w+14,16,4,'#5d7280');g.fillStyle='#3f525f';g.fillRect(r.x-5,r.y+11,r.w+10,5);
 }
@@ -405,17 +415,18 @@ function thing(o){
   }
 }
 function draw(){
-  const q=metres/450,i=Math.floor(q),f=Math.max(0,(q-i-.75)*4),A=SKY[i%3],B=SKY[(i+1)%3],K=A.map((c,n)=>mix(c,B[n],f));
+  const SKIES=day?DAY:SKY,q=metres/450,i=Math.floor(q),f=Math.max(0,(q-i-.75)*4),A=SKIES[i%3],B=SKIES[(i+1)%3],K=A.map((c,n)=>mix(c,B[n],f));
   g.setTransform(S,0,0,S,0,0);const cam=p.x-anchor;
   g.fillStyle=K[0];g.fillRect(0,0,W,H);
   const hz=BASE+OY;
   g.fillStyle=mix(K[0],K[1],.5);g.beginPath();g.ellipse(W*.7,hz,W*.95,hz*.85,0,0,7);g.fill();
   g.fillStyle=K[1];g.beginPath();g.ellipse(W*.7,hz,W*.75,hz*.64,0,0,7);g.fill();
   g.fillStyle=mix(K[1],K[2],.55);g.beginPath();g.ellipse(W*.7,hz,W*.55,hz*.42,0,0,7);g.fill();
-  g.fillStyle=PALE;for(let n=0;n<110;n++){g.globalAlpha=(.3+hash(n*3)*.65)*(calm?1:.72+.28*Math.sin(time*(1+hash(n*4)*2)+n));const z=hash(n*9)*1.9+.7;g.fillRect(hash(n)*W,hash(n*5)*hz*.72,z,z)}g.globalAlpha=1;
-  if(!calm){const t=(time%9)/.8;if(t<1){const n=Math.floor(time/9),x=W*(.15+hash(n*3)*.5)+t*170,y=hz*(.08+hash(n*7)*.2)+t*60;g.strokeStyle=PALE;g.globalAlpha=Math.sin(t*Math.PI)*.8;g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x-46,y-16);g.stroke();g.globalAlpha=1}}
-  const mr=Math.min(62,W*.075),mx=W*.8,my=OY*.5+120;ell(g,mx,my,mr*1.3,mr*1.3,'rgba(255,241,214,.12)',0,0);ell(g,mx,my,mr,mr,'#fff1d6',0,0);ell(g,mx-mr*.3,my-mr*.2,mr*.2,mr*.18,'#ead7b4',0,0);ell(g,mx+mr*.3,my+mr*.3,mr*.27,mr*.24,'#ead7b4',0,0);ell(g,mx+mr*.25,my-mr*.45,mr*.12,mr*.11,'#ead7b4',0,0);
-  const span=W+900,tx=((W*.25-cam*.05+200)%span+span)%span-200;tower(tx,hz+45,mix(K[2],'#7fb0ea',.3),'#fff0b8');
+  if(!day){g.fillStyle=PALE;for(let n=0;n<110;n++){g.globalAlpha=(.3+hash(n*3)*.65)*(calm?1:.72+.28*Math.sin(time*(1+hash(n*4)*2)+n));const z=hash(n*9)*1.9+.7;g.fillRect(hash(n)*W,hash(n*5)*hz*.72,z,z)}g.globalAlpha=1}
+  if(!calm&&!day){const t=(time%9)/.8;if(t<1){const n=Math.floor(time/9),x=W*(.15+hash(n*3)*.5)+t*170,y=hz*(.08+hash(n*7)*.2)+t*60;g.strokeStyle=PALE;g.globalAlpha=Math.sin(t*Math.PI)*.8;g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x-46,y-16);g.stroke();g.globalAlpha=1}}
+  const mr=Math.min(62,W*.075),mx=W*.8,my=OY*.5+120;if(day){const X=mx,Y=my,t=calm?0:time*.12;ell(g,X,Y,mr*1.42,mr*1.42,'rgba(255,248,214,.32)',0,0);g.fillStyle='#fff3b8';for(let i=0;i<12;i++){g.save();g.translate(X,Y);g.rotate(t+i*Math.PI/6);g.beginPath();g.moveTo(mr*1.16,-mr*.15);g.lineTo(mr*1.6,0);g.lineTo(mr*1.16,mr*.15);g.fill();g.restore()}ell(g,X,Y,mr*1.05,mr*1.05,'#fff3b8',0,0);ell(g,X,Y,mr*.86,mr*.86,'#ffe066',0,0)}
+  else{ell(g,mx,my,mr*1.3,mr*1.3,'rgba(255,241,214,.12)',0,0);ell(g,mx,my,mr,mr,'#fff1d6',0,0);ell(g,mx-mr*.3,my-mr*.2,mr*.2,mr*.18,'#ead7b4',0,0);ell(g,mx+mr*.3,my+mr*.3,mr*.27,mr*.24,'#ead7b4',0,0);ell(g,mx+mr*.25,my-mr*.45,mr*.12,mr*.11,'#ead7b4',0,0)}
+  const span=W+900,tx=((W*.25-cam*.05+200)%span+span)%span-200;tower(tx,hz+45,day?mix(K[3],K[2],.35):mix(K[2],'#7fb0ea',.3),'#fff0b8');
   skyline(cam*.12,K[3],mix(K[3],K[2],.45),hz+40,50,135,74);
   skyline(cam*.3+500,K[4],mix(K[4],'#ffd98a',.55),hz+90,60,165,112);
   g.save();g.translate(-cam+(shake?R(-shake,shake):0),OY+(shake?R(-shake,shake)*.6:0));
