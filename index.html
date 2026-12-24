@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Pavan Patel">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=ff009722">
+  <link rel="stylesheet" href="stylesheet.css?v=8f11cf9d">
   <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('loading');</script>
 </head>
 <body>
@@ -79,8 +79,7 @@
       <p>Runaway stole the doughnuts, and Officer Nimbus wants them back! Jump the rooftops of Paris, dive under signs, and watch out for flying squirrels.</p>
       <iframe class="play" src="runaway-raccoon/index.html" title="Play Runaway Raccoon" allow="autoplay; fullscreen"></iframe>
       <p class="under"><a href="runaway-raccoon/index.html">Play full screen</a> <span id="offline" role="status"></span></p>
-      <h4>Leaderboard</h4>
-      <div id="runaway-leaderboard"></div>
+      <button id="scoresbtn" aria-label="Leaderboard, see the top 20" aria-haspopup="dialog"><span class="rgb" aria-hidden="true">LEADER<br>BOARD</span><span class="hint" aria-hidden="true">Tap to see the top 20 in the world</span></button>
     </div></section>
 
     <section id="pokemon"><div class="wrap two video">
@@ -94,9 +93,13 @@
       </div>
     </div></section>
 
-    <section id="gym" class="slim"><div class="wrap row">
-      <div><h3 class="title">Peninsula Barbell</h3><p>I designed and launched the website for this San Francisco gym.</p></div>
-      <a class="btn" href="https://peninsulabarbell.com/" target="_blank" rel="noopener">Visit the site</a>
+    <section id="gym"><div class="wrap two">
+      <div>
+        <h3 class="title">Peninsula Barbell</h3>
+        <p>I designed and launched the website for this San Francisco gym.</p>
+        <a class="btn" href="https://peninsulabarbell.com/" target="_blank" rel="noopener">Visit the site</a>
+      </div>
+      <a class="site" href="https://peninsulabarbell.com/" target="_blank" rel="noopener"><img src="images/peninsula-barbell.webp" width="1374" height="848" alt="The Peninsula Barbell homepage, with racks and plates behind the words Hit your PB's at Peninsula Barbell"></a>
     </div></section>
 
     <div class="road"></div>
@@ -143,9 +146,13 @@
   <dialog id="viewer" aria-label="Photo"><img id="photo" src="images/nimbus-1-small.webp" alt="">
     <button id="close" aria-label="Close">&times;</button><button id="prev" aria-label="Previous photo">&#10094;</button><button id="next" aria-label="Next photo">&#10095;</button></dialog>
 
+  <dialog id="scores" aria-labelledby="scoreshead"><div class="card">
+    <h2 id="scoreshead">Top 20 in the world</h2><button id="scoresclose" aria-label="Close">&times;</button>
+    <p id="scoresnote" role="status"></p><ol id="scoreslist" tabindex="0" aria-label="Scores"></ol></div></dialog>
+
   <script src="characters.js?v=9b33a87b"></script>
   <script src="runaway-raccoon/config.js?v=8b20598e"></script>
-  <script src="runaway-raccoon/leaderboard.js?v=2dbade2b"></script>
-  <script src="site.js?v=f5bfa987"></script>
+  <script src="runaway-raccoon/leaderboard.js?v=78568dfe"></script>
+  <script src="site.js?v=c971f1d5"></script>
 </body>
 </html>
