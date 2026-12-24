@@ -98,7 +98,7 @@ footer { padding: 8px 20px 44px; text-align: center; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; } .chips button { padding: 9px 18px; border: 2px solid var(--blue); border-radius: 999px; font-weight: 700; } .chips button:hover { background: var(--panel); }
 #chatform { display: flex; gap: 12px; padding: 14px; border-top: 2px solid var(--panel); } #chatinput { flex: 1; font: inherit; color: var(--night); background: var(--moon); border: 0; border-radius: 16px; padding: 12px 18px; } #chatinput::placeholder { color: #55607a; opacity: 1; }
 #chatform button { padding: 0 26px; border-radius: 16px; background: var(--blue); color: var(--night); font: 400 1.2rem Lilita, sans-serif; }
-#nimbus .btn { margin-top: 24px; }
+#nimbus .btn { margin-top: 24px; } #projects .award { margin: 4px 0 26px; }
 .games { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .games li { display: flex; align-items: center; gap: 1.4rem; padding: 1.6rem; border-radius: 24px; background: var(--panel); } .games b { font: 400 5.5rem/1 Lilita, sans-serif; } .games h3 { margin: 0 0 4px; font-size: 1.75rem; } .games p { margin: 0; }
 #movies { margin-top: clamp(40px, 7svh, 90px); }
