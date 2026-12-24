@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pavan Patel</title>
   <meta name="description" content="Pavan Patel is an electrical and computer engineer, powerlifter, and corgi dad. See his projects: glasses that help blind users, the game Runaway Raccoon, and a handheld Pokémon battle.">
-  <meta name="theme-color" content="#0e2350">
+  <meta name="theme-color" content="#0a1738">
   <link rel="icon" type="image/png" href="images/site-icon.png">
   <link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
@@ -14,18 +14,19 @@
 <body>
   <div id="loader" role="status" aria-label="Pavan's website loading"><canvas></canvas></div>
 
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#nimbus">Nimbus</a><a href="#movies">Movies</a></nav>
+
   <header>
     <canvas id="scene" aria-hidden="true"></canvas>
-    <nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#nimbus">Nimbus</a><a href="#movies">Movies</a></nav>
     <div class="hello">
       <h1>Hi, I'm Pavan!</h1>
       <p>Engineer, powerlifter, and corgi dad. I like building things people can wear, play, and use.</p>
-      <a class="btn" href="#projects">See my projects</a>
     </div>
   </header>
 
   <main>
-    <section id="about" class="moon"><div class="wrap two">
+    <section id="about"><div class="wrap two">
       <button class="photo" data-full="images/nimbus-1.webp"><img src="images/nimbus-1-small.webp" alt="Pavan kneeling on a pier by the water with Nimbus"></button>
       <div>
         <h2>About me</h2>
@@ -39,8 +40,9 @@
       </div>
     </div></section>
 
-    <section id="projects" class="coral"><div class="wrap">
-      <h2>Glasses that help blind people know what's around them</h2>
+    <section id="projects"><div class="wrap">
+      <h2>My projects</h2>
+      <h3 class="title">Glasses that help blind people know what's around them</h3>
       <div class="two wide">
         <div>
           <p>White canes and guide dogs can miss hazards higher off the ground. For our senior design project, my team designed and prototyped AURA, a pair of glasses that turns nearby obstacles into sound.</p>
@@ -62,19 +64,19 @@
       </div>
     </div></section>
 
-    <section id="game" class="night"><div class="wrap">
-      <h2>Runaway Raccoon</h2>
+    <section id="game"><div class="wrap">
+      <h3 class="title">Runaway Raccoon</h3>
       <p>Runaway stole the doughnuts, and Officer Nimbus wants them back! Jump the rooftops of Paris, dive under signs, and watch out for flying squirrels.</p>
       <iframe class="play" src="runaway-raccoon/index.html" title="Play Runaway Raccoon" allow="autoplay; fullscreen"></iframe>
       <p class="under"><a href="runaway-raccoon/index.html">Play full screen</a> <span id="offline" role="status"></span></p>
-      <h3>Leaderboard</h3>
+      <h4>Leaderboard</h4>
       <div id="runaway-leaderboard"></div>
     </div></section>
 
-    <section id="pokemon" class="mint"><div class="wrap two video">
+    <section id="pokemon"><div class="wrap two video">
       <div class="tube"><iframe src="https://www.youtube-nocookie.com/embed/_KXPqMFTtrc" title="Video: ECE 319K Pokémon Battle Simulation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <div>
-        <h2>A Pokémon battle on a breadboard</h2>
+        <h3 class="title">A Pokémon battle on a breadboard</h3>
         <p>I built this handheld battle game in C for my embedded systems class, with a partner. It runs on a small microcontroller wired up to a screen, buttons, and a speaker.</p>
         <p>You fight 8 opponents, switch between 3 Pokémon mid-battle, and heal when things go badly.</p>
         <p class="award">Second place out of 100+ teams, ECE 319K design competition</p>
@@ -82,12 +84,12 @@
       </div>
     </div></section>
 
-    <section id="gym" class="moon slim"><div class="wrap row">
-      <div><h2>Peninsula Barbell</h2><p>I designed and launched the website for this San Francisco gym.</p></div>
+    <section id="gym" class="slim"><div class="wrap row">
+      <div><h3 class="title">Peninsula Barbell</h3><p>I designed and launched the website for this San Francisco gym.</p></div>
       <a class="btn" href="https://peninsulabarbell.com/" target="_blank" rel="noopener">Visit the site</a>
     </div></section>
 
-    <section id="nimbus" class="tan"><div class="wrap">
+    <section id="nimbus"><div class="wrap">
       <div class="row"><h2>Meet the real Officer Nimbus</h2>
         <div class="icons">
           <a class="icon" href="https://www.instagram.com/nimbustailedcorgi/" target="_blank" rel="noopener" aria-label="Nimbus on Instagram"><svg viewBox="0 0 16 16" aria-hidden="true">  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
@@ -103,7 +105,7 @@
       <a class="btn" href="https://pavanpatek.github.io/nimbustailedcorgi/">Visit Nimbus's website</a>
     </div></section>
 
-    <section id="movies" class="ink"><div class="wrap">
+    <section id="movies"><div class="wrap">
       <h2>My top 10 movies</h2>
       <p>Pick a number to flip the card.</p>
       <div class="movies">

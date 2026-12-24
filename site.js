@@ -7,28 +7,49 @@ const fit = c => {
 };
 const actor = (g, x, y, size, draw) => { g.save(); g.translate(x, y); g.scale(size, size); draw(); g.restore(); };
 
+// ---------- Shared pieces: starry sky and road ----------
+const hash = n => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s); };
+function drawStars(g, w, h, t) {
+  g.fillStyle = '#fff1d6';
+  for (let i = 0, n = Math.min(170, w * h / 6500); i < n; i++) { g.globalAlpha = (.3 + .6 * hash(i * 3)) * (calm ? 1 : .7 + .3 * Math.sin(t * (1 + hash(i * 4)) + i)); const z = 1 + hash(i * 9) * 1.9; g.fillRect(hash(i) * w, hash(i * 5) * h, z, z); }
+  g.globalAlpha = 1;
+}
+function drawRoad(g, w, top, tall, shift) {
+  g.fillStyle = '#2a3042'; g.fillRect(0, top, w, tall);
+  g.fillStyle = '#8b93a8'; g.fillRect(0, top, w, 4); g.fillRect(0, top + tall - 4, w, 4);
+  g.fillStyle = '#fff1d6'; const gap = 150, y = top + tall * .56; for (let x = -gap; x < w + gap; x += gap) g.fillRect(x - shift % gap, y, 78, 7);
+}
+{
+  const c = $('stars'); let last = -1;
+  const paint = ms => { if (ms - last > 90 || last < 0) { last = ms; const [g, w, h] = fit(c); g.clearRect(0, 0, w, h); drawStars(g, w, h, ms / 1000); } if (!calm) requestAnimationFrame(paint); };
+  addEventListener('resize', () => { last = -1; if (calm) paint(0); });
+  requestAnimationFrame(paint);
+}
+
+// ---------- Menu: highlight the section being read ----------
+{
+  const links = [...document.querySelectorAll('nav a')], spots = links.map(a => document.querySelector(a.hash));
+  const mark = () => { let at = -1; spots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) at = i; }); links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  addEventListener('scroll', mark, { passive: true }); mark();
+}
+
 // ---------- Hero: Nimbus chases Runaway under the moon. Click or tap the scene to make Runaway jump. ----------
 {
-  const c = $('scene'), hash = n => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s); };
+  const c = $('scene');
   let jumpAt = -9, visible = true;
   const hop = (t, from) => { const a = t - from; return a > 0 && a < .75 ? 4 * a / .75 * (1 - a / .75) : 0; };
   function draw(ms) {
     if (visible && !document.documentElement.classList.contains('loading') || !draw.done) {
       draw.done = true;
-      const [g, w, h] = fit(c), t = ms / 1000, floor = h - Math.max(56, h * .1), s = Math.max(1.25, Math.min(2.5, w / 520));
+      const [g, w, h] = fit(c), t = ms / 1000, road = Math.max(84, h * .14), floor = h - road * .62, s = Math.max(1.25, Math.min(2.5, w / 520));
       g.clearRect(0, 0, w, h);
-      g.fillStyle = '#fff1d6';
-      for (let i = 0; i < 90; i++) { g.globalAlpha = .35 + .5 * hash(i * 3) * (calm ? 1 : .7 + .3 * Math.sin(t * 2 + i)); const z = 1 + hash(i * 9) * 2; g.fillRect(hash(i) * w, hash(i * 5) * floor * .8, z, z); }
-      g.globalAlpha = 1;
       const r = Math.max(110, Math.min(w * .19, h * .34)), mx = w > 760 ? w * .77 : w * .72, my = w > 760 ? h * .44 : h * .66;
-      g.fillStyle = '#1b3b7a'; g.beginPath(); g.arc(mx, my, r * 1.28, 0, 7); g.fill();
+      g.fillStyle = '#16336b'; g.beginPath(); g.arc(mx, my, r * 1.28, 0, 7); g.fill();
       g.fillStyle = '#fff1d6'; g.beginPath(); g.arc(mx, my, r, 0, 7); g.fill();
       g.fillStyle = '#ead7b4'; for (const [a, b, q] of [[-.35, -.25, .18], [.32, .28, .24], [.25, -.5, .1], [-.2, .5, .12]]) { g.beginPath(); g.arc(mx + a * r, my + b * r, q * r, 0, 7); g.fill(); }
-      g.fillStyle = '#0a1a3d';
-      const off = calm ? 0 : t * 14 % 130;
-      for (let i = -1; i < w / 130 + 2; i++) { const n = i + (calm ? 0 : Math.floor(t * 14 / 130)), bh = 40 + hash(n + 40) * h * .16, x = i * 130 - off; g.fillStyle = '#0a1a3d'; g.fillRect(x, floor - bh, 104, bh + 4); g.fillStyle = '#ffd98a'; for (let k = 0; k < 6; k++) if (hash(n * 7 + k) > .6) g.fillRect(x + 16 + k % 3 * 30, floor - bh + 14 + (k / 3 | 0) * 26, 10, 13); }
-      g.fillStyle = '#ff6f4e'; g.fillRect(0, floor, w, h - floor + 1); g.fillStyle = '#d9532f'; g.fillRect(0, floor, w, 6);
-      g.fillStyle = '#e8613f'; const slide = calm ? 0 : t * 260 % 90; for (let x = -90; x < w + 90; x += 90) g.fillRect(x - slide, floor + 24, 48, 7);
+      const off = calm ? 0 : t * 10, back = h - road;
+      for (let i = Math.floor(off / 130) - 1; i < (off + w) / 130 + 1; i++) { const bh = 30 + hash(i + 40) * h * .11, x = i * 130 - off; g.fillStyle = '#102654'; g.fillRect(x, back - bh, 104, bh + 1); g.fillStyle = '#ffd98a'; g.globalAlpha = .7; for (let k = 0; k < 6; k++) if (hash(i * 7 + k) > .66) g.fillRect(x + 16 + k % 3 * 30, back - bh + 12 + (k / 3 | 0) * 24, 9, 11); g.globalAlpha = 1; }
+      drawRoad(g, w, back, road, calm ? 0 : t * 330);
       const run = calm ? 1.7 : t * 15, x = w > 760 ? w * .77 : w * .7, up = hop(t, jumpAt), up2 = hop(t, jumpAt + .35);
       Crew.tick(calm ? 0 : t, up2 > 0 ? 1 : 0);
       actor(g, x - 100 * s, floor + 1 - up2 * 75 * s, s, () => Crew.nimbus(g, run * 1.3, up2 > 0));
@@ -54,8 +75,8 @@ if (document.documentElement.classList.contains('loading')) {
     if (over) return;
     const now = ms / 1000; start ||= now;
     const t = now - start, [g, w, h] = fit(c), s = Math.max(1.3, Math.min(2.6, w / 480)), floor = h * .8, mid = w / 2;
-    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#ffcf5c'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#1d1420'; g.fillRect(0, floor, w, 6);
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#0a1738'; g.fillRect(0, 0, w, h);
+    drawStars(g, w, h, now); drawRoad(g, w, floor - h * .06, h * .15, 0); g.fillStyle = '#fff1d6';
     // line 1 types itself, line 2 is three doughnuts
     const size = Math.min(64, w / 11.5); g.font = `${size}px Lilita`; g.textAlign = 'left'; g.textBaseline = 'middle';
     const full = g.measureText(TEXT).width, y = h * (h < 560 ? .2 : .27);
@@ -69,7 +90,7 @@ if (document.documentElement.classList.contains('loading')) {
       box.style.background = 'none';
       const b = Math.min(1, (t - RUN) / BOOM), e = 1 - (1 - b) ** 3, far = Math.hypot(w, h), cy = floor - 40 * s;
       const ring = (r, col) => { g.beginPath(); g.arc(mid, cy, Math.max(0, r), 0, 7); g.fillStyle = col; g.fill(); };
-      ring(e * far * 1.25, '#ff6f4e'); ring(e * far * 1.18 - far * .08, '#fff1d6'); ring(e * far * 1.12 - far * .16, '#8fe3d8');
+      ring(e * far * 1.25, '#8ccdf5'); ring(e * far * 1.18 - far * .08, '#fff1d6'); ring(e * far * 1.12 - far * .16, '#2f66a6');
       g.globalCompositeOperation = 'destination-out'; ring(e * far * 1.3 - far * .28, '#000'); g.globalCompositeOperation = 'source-over';
       bits ||= [...Array(22)].map((_, i) => [i * .286 + Math.random() * .2, .35 + Math.random() * .6]);
       for (const [a, v] of bits) actor(g, mid + Math.cos(a) * v * e * far * .8, cy + Math.sin(a) * v * e * far * .8, s * (1.5 - b), () => Crew.doughnut(g, 0, 0));
