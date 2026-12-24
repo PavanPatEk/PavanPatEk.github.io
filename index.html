@@ -1,262 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Official site for Pavan Patel: ECE Student at UT Austin, Powerlifter, and Corgi dad." />
-    <title>Pavan Patel</title>
-    <link rel="icon" type="image/png" href="spiderman logo pfp.png">
-    <link rel="stylesheet" href="stylesheet.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official site for Pavan Patel: Electrical and Computer Engineering graduate of UT Austin, powerlifter, and corgi dad.">
+  <meta name="theme-color" content="#111111">
+  <title>Pavan Patel</title>
+  <link rel="icon" type="image/png" href="images/site-icon.png">
+  <link rel="preload" href="fonts/spectral-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
-    <div id="hero">
-        <h1>PAVAN PATEL</h1>
-        <p>ECE Student @ UT Austin | Powerlifter | Engineer</p>
-    </div>
+  <header>
+    <h1>Pavan Patel</h1>
+    <p>Electrical &amp; Computer Engineer | Powerlifter | Corgi Dad</p>
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#game">Game</a><a href="#nimbus">Nimbus</a><a href="#movies">Movies</a></nav>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p class="lead">Hello World! I'm Pavan, an Electrical and Computer Engineering graduate from UT Austin. My background includes technical project management and software integration.</p>
+      <div class="links">
+        <a class="btn" href="Pavan Patel Resume.pdf" target="_blank">View My Resume</a>
+        <a class="btn" href="https://peninsulabarbell.com/" target="_blank" rel="noopener">Peninsula Barbell, a gym website I made</a>
+        <a class="icon" href="https://www.linkedin.com/in/pavanpatel-/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true">  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+      </div>
+    </section>
 
-    <div class="main-layout">
-        
-        <div class="content-box-split">
-            <h2>Professional Background</h2>
-            <p>Hello World! I am Pavan, currently an Electrical and Computer Engineering student at UT Austin. My background includes technical project management and software integration. View my resume, a website I made for a local gym, and my LinkedIn below!</p>
-            
-            <div class="link-section">
-                <a href="Pavan Patel Resume.pdf" class="btn-link" target="_blank">View My Resume</a>
-                <a href="https://peninsulabarbell.com/" class="btn-link" target="_blank">Peninsula Barbell</a>
-                
-                <a href="https://www.linkedin.com/in/pavanpatel-/" target="_blank" class="social-icon-link">
-                    <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" class="linkedin-icon">
-                </a>
-            </div>
+    <section id="game">
+      <h2>Runaway Raccoon</h2>
+      <div class="game">
+        <a href="runaway-raccoon/"><img src="runaway-raccoon/preview.jpg" width="1280" height="720" alt="Runaway the raccoon being chased across Paris rooftops at night by Officer Nimbus, a corgi"></a>
+        <div>
+          <p>Runaway stole the doughnuts, and Officer Nimbus wants them back! Jump the rooftops of Paris, dive under signs, and watch out for flying squirrels in my custom-built game.</p>
+          <a class="btn main" href="runaway-raccoon/">Play Runaway Raccoon</a>
+          <p id="offline" role="status"></p>
+          <h3>Leaderboard</h3>
+          <div id="runaway-leaderboard"></div>
         </div>
+      </div>
+    </section>
 
-        <div class="content-box-split">
-            <h2>Nimbus Gallery</h2>
-            <p>Click any photo below to expand into a full-screen interactive slideshow! Use your keyboard arrow keys to navigate.</p>
-            
-            <div class="nimbus-gallery-grid">
-                <img src="nimbusphoto1.jpg" alt="Nimbus sitting on the sidewalk" class="gallery-thumb" onclick="openLightbox(0)" />
-                <img src="nimbusphoto2.jpg" alt="Nimbus smiling in the grass" class="gallery-thumb" onclick="openLightbox(1)" />
-                <img src="nimbusphoto3.jpg" alt="Nimbus Adventure Photo 1" class="gallery-thumb" onclick="openLightbox(2)" />
-                <img src="nimbusphoto4.jpg" alt="Nimbus Adventure Photo 2" class="gallery-thumb" onclick="openLightbox(3)" />
-                <img src="nimbusphoto5.png" alt="Nimbus Adventure Photo 3" class="gallery-thumb" onclick="openLightbox(4)" />
-            </div>
-            
-            <p style="margin-top: 20px; margin-bottom: 10px;">Follow Nimbus's adventures:</p>
-            <div class="social-icons-container">
-                <a href="https://www.instagram.com/nimbustailedcorgi/" target="_blank">
-                    <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" class="social-logo">
-                </a>
-                <a href="https://www.youtube.com/@nimbustailedcorgi" target="_blank">
-                    <img src="https://cdn-icons-png.flaticon.com/512/174/174883.png" alt="YouTube" class="social-logo">
-                </a>
-                <a href="https://www.tiktok.com/@nimbustailedcorgi" target="_blank">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" class="social-logo">
-                </a>
-            </div>
-        </div>
+    <section id="nimbus">
+      <h2>Nimbus Gallery</h2>
+      <p>Click any photo to see it full size.</p>
+      <div class="photos">
+        <button data-photo="0"><img src="images/nimbus-1-small.webp" alt="Pavan kneeling on a pier by the water with Nimbus"></button>
+        <button data-photo="1"><img src="images/nimbus-2-small.webp" alt="Nimbus as a puppy on a wooden deck"></button>
+        <button data-photo="2"><img src="images/nimbus-3-small.webp" alt="Nimbus asleep upside down on the floor"></button>
+        <button data-photo="3"><img src="images/nimbus-4-small.webp" alt="Nimbus smiling in the grass"></button>
+        <button data-photo="4"><img src="images/nimbus-5-small.webp" alt="Nimbus sitting on the sidewalk"></button>
+      </div>
+      <div class="links"><span>Follow Nimbus's adventures:</span>
+        <a class="icon" href="https://www.instagram.com/nimbustailedcorgi/" target="_blank" rel="noopener" aria-label="Nimbus on Instagram"><svg viewBox="0 0 16 16" aria-hidden="true">  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+        <a class="icon" href="https://www.youtube.com/@nimbustailedcorgi" target="_blank" rel="noopener" aria-label="Nimbus on YouTube"><svg viewBox="0 0 16 16" aria-hidden="true">  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a>
+        <a class="icon" href="https://www.tiktok.com/@nimbustailedcorgi" target="_blank" rel="noopener" aria-label="Nimbus on TikTok"><svg viewBox="0 0 16 16" aria-hidden="true">  <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg></a>
+      </div>
+    </section>
 
-    </div>
+    <section id="movies">
+      <h2>My Top 10 Movies</h2>
+      <p>Click a number to reveal the movie.</p>
+      <div class="movies">
+        <button class="movie" aria-pressed="false" aria-label="Number 1: Spider-Man 2"><span class="flip"><span class="face">1</span><img class="face back" src="images/movie-spider-man-2.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 2: Forrest Gump"><span class="flip"><span class="face">2</span><img class="face back" src="images/movie-forrest-gump.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 3: Inception"><span class="flip"><span class="face">3</span><img class="face back" src="images/movie-inception.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 4: Ready Player One"><span class="flip"><span class="face">4</span><img class="face back" src="images/movie-ready-player-one.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 5: The Blind Side"><span class="flip"><span class="face">5</span><img class="face back" src="images/movie-the-blind-side.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 6: Guardians of the Galaxy 3"><span class="flip"><span class="face">6</span><img class="face back" src="images/movie-guardians-of-the-galaxy-3.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 7: Logan"><span class="flip"><span class="face">7</span><img class="face back" src="images/movie-logan.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 8: Joker"><span class="flip"><span class="face">8</span><img class="face back" src="images/movie-joker.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 9: The Great Gatsby"><span class="flip"><span class="face">9</span><img class="face back" src="images/movie-the-great-gatsby.webp" alt=""></span></button>
+        <button class="movie" aria-pressed="false" aria-label="Number 10: The Karate Kid"><span class="flip"><span class="face">10</span><img class="face back" src="images/movie-the-karate-kid.webp" alt=""></span></button>
+      </div>
+    </section>
+  </main>
 
-    <div class="content-box-full">
-        <h2>🦝 Runaway Raccoon</h2>
-        <p>Runaway stole the doughnuts, and Officer Nimbus wants them back! Jump the rooftops of Paris, dive under signs, and watch out for flying squirrels in my custom-built game, <strong>Runaway Raccoon</strong>.</p>
-        <a href="runaway-raccoon/"><img src="runaway-raccoon/preview.jpg" alt="Runaway the raccoon being chased across Paris rooftops at night by Officer Nimbus, a corgi" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid #add8e6;border-radius:4px"></a>
-        <div class="link-section">
-            <a href="runaway-raccoon/" class="btn-link">Play Runaway Raccoon</a>
-        </div>
-        <h3 style="margin:30px 0 8px;font-size:1.4rem">Leaderboard</h3>
-        <div id="runaway-leaderboard"></div>
-        <script src="runaway-raccoon/config.js"></script>
-        <script src="runaway-raccoon/leaderboard.js"></script>
-    </div>
+  <dialog id="viewer" aria-label="Nimbus photo">
+    <img id="photo" src="images/nimbus-1-small.webp" alt="">
+    <button id="close" aria-label="Close">&times;</button>
+    <button id="prev" aria-label="Previous photo">&#10094;</button>
+    <button id="next" aria-label="Next photo">&#10095;</button>
+  </dialog>
 
-    <div class="slider-title-wrapper">
-        <h2>Favorite Movies Database</h2>
-        <p>Click any ranked card to toggle between the tier number and the official movie poster artwork!</p>
-    </div>
+  <script src="runaway-raccoon/config.js"></script>
+  <script src="runaway-raccoon/leaderboard.js"></script>
+  <script>
+    // Movie cards
+    document.querySelectorAll('.movie').forEach(card => card.onclick = () =>
+      card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') !== 'true'));
 
-    <div class="movie-slider-window">
-        <div class="movie-slider-track">
-            
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">1</div>
-                    <div class="movie-card-back">
-                        <img src="SPIDERMAN2_MOVIECOVER.jpg" alt="Spider-Man 2">
-                    </div>
-                </div>
-            </div>
+    // Nimbus photo viewer
+    const thumbs = [...document.querySelectorAll('[data-photo] img')];
+    const viewer = document.getElementById('viewer'), photo = document.getElementById('photo');
+    let current = 0;
+    function showPhoto(i) {
+      current = (i + thumbs.length) % thumbs.length;
+      photo.src = `images/nimbus-${current + 1}.webp`;
+      photo.alt = thumbs[current].alt;
+    }
+    thumbs.forEach((t, i) => t.parentElement.onclick = () => { showPhoto(i); viewer.showModal(); });
+    document.getElementById('prev').onclick = () => showPhoto(current - 1);
+    document.getElementById('next').onclick = () => showPhoto(current + 1);
+    document.getElementById('close').onclick = () => viewer.close();
+    viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+    viewer.onkeydown = e => {
+      if (e.key === 'ArrowLeft') showPhoto(current - 1);
+      if (e.key === 'ArrowRight') showPhoto(current + 1);
+    };
 
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">2</div>
-                    <div class="movie-card-back">
-                        <img src="FORESTGUMP_MOVIECOVER.jpg" alt="Forrest Gump">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">3</div>
-                    <div class="movie-card-back">
-                        <img src="INCEPTION_MOVIECOVER.jpg" alt="Inception">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">4</div>
-                    <div class="movie-card-back">
-                        <img src="READYPLAYERONE_MOVIECOVER.jpg" alt="Ready Player One">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">5</div>
-                    <div class="movie-card-back">
-                        <img src="BLINDSIDE_MOVIECOVER.jpg" alt="The Blind Side">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">6</div>
-                    <div class="movie-card-back">
-                        <img src="GOTG3_MOVIECOVER.jpg" alt="Guardians of the Galaxy 3">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">7</div>
-                    <div class="movie-card-back">
-                        <img src="LOGAN_MOVIECOVER.jpg" alt="Logan">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">8</div>
-                    <div class="movie-card-back">
-                        <img src="JOKER_MOVIECOVER.jpg" alt="Joker">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">9</div>
-                    <div class="movie-card-back">
-                        <img src="THEGREATGATSBY_MOVIECOVER.jpg" alt="The Great Gatsby">
-                    </div>
-                </div>
-            </div>
-
-            <div class="movie-card-container" onclick="toggleCardFlip(this)">
-                <div class="movie-card-flipper">
-                    <div class="movie-card-front">10</div>
-                    <div class="movie-card-back">
-                        <img src="KIRATEKID_MOVIECOVER.jpg" alt="The Karate Kid">
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-    
-    <div style="height: 60px;"></div>
-
-    <div id="lightboxModal" class="lightbox">
-        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-        
-        <span class="lightbox-arrow arrow-left" onclick="changeImage(-1)">&#10094;</span>
-        <span class="lightbox-arrow arrow-right" onclick="changeImage(1)">&#10095;</span>
-        
-        <div class="lightbox-content-wrapper">
-            <img id="lightboxImage" src="" alt="Expanded View" />
-        </div>
-    </div>
-
-    <script>
-        // Toggle persistent flip state for movie cards
-        function toggleCardFlip(cardElement) {
-            cardElement.classList.toggle('is-flipped');
-        }
-
-        // ==========================================================================
-        // LIGHTBOX ENGINE FOR NIMBUS GALLERY
-        // ==========================================================================
-        
-        // Define our exact image list array order matching your folders
-        const nimbusImages = [
-            "nimbusphoto1.jpg",
-            "nimbusphoto2.jpg",
-            "nimbusphoto3.jpg",
-            "nimbusphoto4.jpg",
-            "nimbusphoto5.png"
-        ];
-        
-        let currentImgIndex = 0;
-        const modalElement = document.getElementById("lightboxModal");
-        const lightboxImgElement = document.getElementById("lightboxImage");
-
-        // Open Lightbox
-        function openLightbox(index) {
-            currentImgIndex = index;
-            lightboxImgElement.src = nimbusImages[currentImgIndex];
-            modalElement.classList.add("show-lightbox");
-            document.body.style.overflow = "hidden"; // Prevent background body scroll when lightbox is open
-        }
-
-        // Close Lightbox
-        function closeLightbox() {
-            modalElement.classList.remove("show-lightbox");
-            document.body.style.overflow = "auto"; // Re-enable background scrolling
-        }
-
-        // Cycle next/prev image
-        function changeImage(direction) {
-            currentImgIndex += direction;
-            
-            // Handle wrapping loops
-            if (currentImgIndex >= nimbusImages.length) {
-                currentImgIndex = 0; // Wrap back to first photo
-            } else if (currentImgIndex < 0) {
-                currentImgIndex = nimbusImages.length - 1; // Wrap to last photo
-            }
-            
-            // Update image source path smoothly
-            lightboxImgElement.src = nimbusImages[currentImgIndex];
-        }
-
-        // KEYBOARD EVENT LISTENERS FOR ARROW KEYS AND ESCAPE
-        document.addEventListener("keydown", function(event) {
-            // Only capture inputs if modal overlay is currently open
-            if (modalElement.classList.contains("show-lightbox")) {
-                if (event.key === "ArrowLeft") {
-                    changeImage(-1);
-                } else if (event.key === "ArrowRight") {
-                    changeImage(1);
-                } else if (event.key === "Escape") {
-                    closeLightbox();
-                }
-            }
-        });
-
-        // Close modal if user clicks on the dark background space outside the actual image
-        modalElement.addEventListener("click", function(event) {
-            if (event.target === modalElement) {
-                closeLightbox();
-            }
-        });
-    </script>
+    // Save the site and the game on this device, so both work with no internet
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.ready.then(() =>
+        document.getElementById('offline').textContent = 'Saved on this device. You can play with no internet.');
+    }
+  </script>
 </body>
 </html>
