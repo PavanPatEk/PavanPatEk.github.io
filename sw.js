@@ -1,14 +1,14 @@
 // Saves the whole site and the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'pavan-site-';
-const CACHE = PREFIX + '7a670e57';
+const CACHE = PREFIX + 'cbca9535';
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
   'aura-poster.pdf',
-  'stylesheet.css?v=ff009722',
-  'site.js?v=f5bfa987',
+  'stylesheet.css?v=8f11cf9d',
+  'site.js?v=c971f1d5',
   'characters.js?v=9b33a87b',
   'fonts/lilita-one.woff2',
   'fonts/nunito.woff2',
@@ -43,12 +43,13 @@ const FILES = [
   'images/nimbus-5-small.webp',
   'images/nimbus-5.webp',
   'images/pavan-and-jessie.webp',
+  'images/peninsula-barbell.webp',
   'images/pokemon-video.webp',
   'images/site-icon.png',
   'runaway-raccoon/',
   'runaway-raccoon/index.html',
   'runaway-raccoon/config.js?v=8b20598e',
-  'runaway-raccoon/leaderboard.js?v=2dbade2b',
+  'runaway-raccoon/leaderboard.js?v=78568dfe',
   'runaway-raccoon/manifest.webmanifest',
   'runaway-raccoon/icon-180.png',
   'runaway-raccoon/icon-192.png',

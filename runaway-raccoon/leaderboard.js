@@ -32,27 +32,4 @@
   }
 
   if (id) window.RunawayScores = { top, submit };
-
-  // Homepage: fills <div id="runaway-leaderboard"></div>
-  const box = document.getElementById('runaway-leaderboard');
-  if (!box) return;
-  const say = t => { const p = document.createElement('p'); p.textContent = t; box.replaceChildren(p); };
-  if (!id) return say('Leaderboard coming soon.');
-  say('Loading scores…');
-  top(10).then(rows => {
-    if (!rows.length) return say('No scores yet. Be the first!');
-    const list = document.createElement('ol');
-    list.style.cssText = 'list-style:none;margin:0;padding:0;max-width:460px';
-    rows.forEach((row, i) => {
-      const li = document.createElement('li');
-      li.style.cssText = 'display:flex;gap:14px;padding:8px 0;border-bottom:1px solid #add8e633;font-size:1.1rem';
-      [`${i + 1}`, row.name, row.score.toLocaleString('en-US')].forEach((t, k) => {
-        const s = document.createElement('span'); s.textContent = t;
-        s.style.cssText = ['width:1.6em;font-weight:700', 'flex:1;overflow-wrap:anywhere', 'font-weight:700'][k];
-        li.append(s);
-      });
-      list.append(li);
-    });
-    box.replaceChildren(list);
-  }).catch(() => say('The leaderboard is not loading right now. Try again later.'));
 })();
