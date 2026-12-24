@@ -1,14 +1,20 @@
 // Saves the whole site and the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'pavan-site-';
-const CACHE = PREFIX + '758d7a12';
+const CACHE = PREFIX + '59346719';
 const FILES = [
   './',
   'index.html',
   'stylesheet.css',
-  'Pavan%20Patel%20Resume.pdf',
-  'fonts/spectral-latin-400-normal.woff2',
-  'fonts/spectral-latin-700-normal.woff2',
+  'site.js',
+  'characters.js',
+  'fonts/lilita-one.woff2',
+  'fonts/nunito.woff2',
+  'images/capstone-second-place.webp',
+  'images/capstone-team.webp',
+  'images/glasses-pavan.webp',
+  'images/glasses-teammate-1.webp',
+  'images/glasses-teammate-2.webp',
   'images/movie-forrest-gump.webp',
   'images/movie-guardians-of-the-galaxy-3.webp',
   'images/movie-inception.webp',
@@ -38,7 +44,6 @@ const FILES = [
   'runaway-raccoon/icon-180.png',
   'runaway-raccoon/icon-192.png',
   'runaway-raccoon/icon-512.png',
-  'runaway-raccoon/preview.jpg',
 ];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
