@@ -1,7 +1,7 @@
 // Saves the whole site and the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'pavan-site-';
-const CACHE = PREFIX + '27a5f05d';
+const CACHE = PREFIX + 'f400c55d';
 const FILES = [
   './',
   'index.html',
