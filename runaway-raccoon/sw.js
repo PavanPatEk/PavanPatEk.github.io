@@ -1,7 +1,7 @@
 // Saves the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'runaway-raccoon-';
-const CACHE = PREFIX + 'ff12c92a';
+const CACHE = PREFIX + 'c449c035';
 const FILES = [
   './',
   'index.html',

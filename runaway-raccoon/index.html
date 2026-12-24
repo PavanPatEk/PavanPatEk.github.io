@@ -55,6 +55,8 @@ li.me{background:var(--coral);color:var(--ink)}
 #touch span{background:rgba(10,28,38,.62);border-radius:10px;padding:6px 16px}
 @media(min-width:700px){#over .card{width:660px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}}
 @media(max-height:430px){.half{gap:6px}li{padding:1px 12px}.card{padding:12px 20px;gap:7px}#final{font-size:44px}h2{font-size:26px}}
+@media(max-width:600px){#menu{padding-top:calc(72px + env(safe-area-inset-top))}}
+html.embed,.embed body{overscroll-behavior:auto;touch-action:pan-y}.embed.playing,.embed.playing body,.embed.playing canvas{touch-action:none}
 </style>
 </head>
 <body>
@@ -88,6 +90,8 @@ li.me{background:var(--coral);color:var(--ink)}
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,isTouch=matchMedia('(pointer:coarse)').matches;
 
+const embedded=self!==top;document.documentElement.classList.toggle('embed',embedded);let booted=false,onScreen=true;
+
 // ---------- tuning: change these to change how the game feels ----------
 const GRAV=2200, JUMP=820, JUMP2=730, HOP=360, CHASE=128, SPEED0=340, SPEED_GAIN=300, BASE=360, PX_PER_M=40, DOUGHNUT=10;
 const STAND=56, LOW=30, HALF=13, SLIDE_T=.55;
@@ -95,12 +99,13 @@ const STAND=56, LOW=30, HALF=13, SLIDE_T=.55;
 // ---------- canvas size ----------
 let W=960,H=540,S=1,OY=0,anchor=180;
 function size(){
-  const d=Math.min(devicePixelRatio||1,2),w=innerWidth||960,h=innerHeight||540;
+  const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||innerWidth||960,h=cv.clientHeight||innerHeight||540;
   cv.width=w*d;cv.height=h*d;
   S=Math.min(h/540,w/680);W=w/S;H=h/S;S*=d;
   OY=(H-540)*.6;anchor=Math.min(225,W*.28);
 }
 addEventListener('resize',size);size();
+new ResizeObserver(size).observe(cv);
 
 // ---------- saved scores and sound ----------
 const KEY='runaway-raccoon';
@@ -426,17 +431,17 @@ function draw(){
 // ---------- screens ----------
 const nf=n=>n.toLocaleString('en-US');
 function show(m){
-  mode=m;$('menu').hidden=m!=='menu';$('pause').hidden=m!=='pause';$('over').hidden=m!=='over';$('board').hidden=m!=='board';$('boardbtn').hidden=m!=='menu';
+  mode=m;document.documentElement.classList.toggle('playing',m==='play');$('menu').hidden=m!=='menu';$('pause').hidden=m!=='pause';$('over').hidden=m!=='over';$('board').hidden=m!=='board';$('boardbtn').hidden=m!=='menu';
   $('hud').style.visibility=m==='menu'||m==='board'?'hidden':'visible';$('boardbtn').style.visibility=$('mute').style.visibility='visible';
   $('pausebtn').hidden=m!=='play';$('touch').hidden=!(isTouch&&m==='play'&&metres<60);
   $('how').textContent=(isTouch?'Tap right to jump, again in the air to double jump. Tap left to dive.':'Space or ↑ to jump, again in the air to double jump. ↓ to dive.')+(save.best?` Best: ${nf(save.best)}`:'');
-  const b={menu:'play',pause:'resume',over:save.name?'again':'name2',board:'back'}[m];if(m==='menu')$('name').value=save.name;if(b&&!isTouch)$(b).focus({preventScroll:true});else document.activeElement?.blur();
+  const b={menu:'play',pause:'resume',over:save.name?'again':'name2',board:'back'}[m];if(m==='menu')$('name').value=save.name;if(b&&!isTouch&&(booted||!embedded))$(b).focus({preventScroll:true});else document.activeElement?.blur();booted=true;
 }
 let endedAt=0,run=null,online=null; // online: the shared top scores, once loaded
 const cloud=()=>window.RunawayScores;
 const clean=v=>v.replace(/[^A-Za-z0-9 _-]/g,'').replace(/\s+/g,' ').replace(/^[ _-]+/,'').slice(0,12).trim();
 function board(){
-  const rows=(online||save.board).slice(0,mode==='board'?(innerHeight<460?7:10):innerHeight<460?5:7),me=save.name.toLowerCase();
+  const rows=(online||save.board).slice(0,mode==='board'?(innerHeight<460?7:10):innerWidth<700&&innerHeight<660?3:innerHeight<460?5:7),me=save.name.toLowerCase();
   for(const[t,l]of[['boardname','top'],['boardname2','top2']]){
     $(t).textContent=online?'Leaderboard':'Best on this device';
     $(l).replaceChildren(...(rows.length?rows:[{name:'No scores yet',score:null}]).map((e,i)=>{
@@ -489,18 +494,22 @@ addEventListener('keyup',e=>{if(mode!=='play')return;if(isJ(e))unjump();if(isD(e
 const held=new Map();
 cv.addEventListener('pointerdown',e=>{
   if(mode!=='play'||deadT)return;wake();
-  const left=e.pointerType!=='mouse'?e.clientX<innerWidth/2:e.button===2;
+  const left=e.pointerType!=='mouse'?e.clientX<cv.clientWidth/2:e.button===2;
   held.set(e.pointerId,{left,y:e.clientY});left?dive():jump();
 });
 cv.addEventListener('pointermove',e=>{const h=held.get(e.pointerId);if(h&&!h.left&&e.clientY-h.y>38&&mode==='play'&&!deadT){unjump();h.left=true;dive()}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{const h=held.get(e.pointerId);if(!h)return;held.delete(e.pointerId);h.left?keys.dive=false:unjump()});
 addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('blur',pauseGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
+addEventListener('blur',pauseGame);if(embedded)cv.addEventListener('pointerdown',()=>self.focus());document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
+
+// rest while scrolled out of view
+new IntersectionObserver(e=>{onScreen=e.at(-1).isIntersecting;if(!onScreen)pauseGame()}).observe(cv);
 
 // ---------- loop ----------
 let prev=0;const DT=1/120;
 function frame(now){
   const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
+  if(!onScreen){requestAnimationFrame(frame);return}
   if(mode==='play'||mode==='menu'){acc+=dt;while(acc>=DT){step(DT);acc-=DT;if(mode==='over')break}}
   if(mode==='play'){if(!deadT)music(dt);$('score').textContent=nf(score);$('sub').textContent=`${eaten} doughnut${eaten===1?'':'s'}`;if(metres>60)$('touch').hidden=true}
   draw();requestAnimationFrame(frame);
