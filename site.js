@@ -121,8 +121,18 @@ document.querySelectorAll('.movie').forEach(card => card.onclick = () =>
 }
 
 // ---------- The video needs internet; everything else is saved for offline ----------
-if (!navigator.onLine) document.querySelector('.tube').innerHTML = '<p>Connect to the internet to watch the video.</p>';
+$('playvideo').onclick = async () => {
+  try { await fetch('https://www.youtube-nocookie.com/favicon.ico', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout?.(5000) }); }
+  catch { $('novideo').hidden = false; return; }
+  const f = document.createElement('iframe');
+  Object.assign(f, { src: 'https://www.youtube-nocookie.com/embed/_KXPqMFTtrc?autoplay=1', title: 'Video: ECE 319K Pokémon Battle Simulation', allow: 'autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
+  document.querySelector('.tube').replaceChildren(f); f.focus();
+};
 if ('serviceWorker' in navigator && window === top) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
-  navigator.serviceWorker.ready.then(() => $('offline').textContent = 'Saved on this device, so you can play with no internet.');
+  navigator.serviceWorker.ready.then(() => {
+    $('offline').textContent = 'Saved on this device, so you can play with no internet.';
+    $('saved').textContent = 'This website is saved on your device. It opens with no wifi or service.';
+    navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear it
+  });
 }
