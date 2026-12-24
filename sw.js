@@ -1,17 +1,16 @@
 // Saves the whole site and the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'pavan-site-';
-const CACHE = PREFIX + '956ad7ad';
+const CACHE = PREFIX + 'bf6189b3';
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
   'aura-poster.pdf',
-  'Pavan-Patel-Resume.pdf',
-  'stylesheet.css?v=6d5aed46',
+  'stylesheet.css?v=d0cb37f7',
   'site.js?v=36407253',
   'characters.js?v=9b33a87b',
-  'chatbot.js?v=58a639b5',
+  'chatbot.js?v=5b633889',
   'fonts/lilita-one.woff2',
   'fonts/nunito.woff2',
   'images/app-icon-180.png',
@@ -48,7 +47,6 @@ const FILES = [
   'images/pavan-and-jessie.webp',
   'images/peninsula-barbell.webp',
   'images/pokemon-video.webp',
-  'images/resume.webp',
   'images/site-icon.png',
   'runaway-raccoon/',
   'runaway-raccoon/index.html',
