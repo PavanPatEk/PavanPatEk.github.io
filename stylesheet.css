@@ -32,9 +32,8 @@ section { background: var(--panel); border-left: 8px solid var(--blue); padding:
 .icon:hover { color: #fff; }
 .icon:hover svg { transform: scale(1.15); }
 
-.game { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start; }
-.game img { width: 100%; height: auto; border: 1px solid var(--blue); border-radius: 4px; }
-#offline { margin: 12px 0 0; font-size: 1rem; }
+.game { display: block; width: 100%; height: min(640px, 80vh); min-height: 420px; background: #0a1738; border: 1px solid var(--blue); border-radius: 4px; }
+.under { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 10px 0 0; }
 #offline:empty { display: none; }
 
 .photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
@@ -58,7 +57,7 @@ dialog button:hover { color: #fff; }
 #next { right: 12px; top: calc(50% - 28px); }
 
 @media (max-width: 800px) {
-  .game { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .game { height: 580px; }
   .photos, .movies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photos button:first-child { grid-column: 1 / -1; }
   .photos button:first-child img { aspect-ratio: 4 / 3; object-position: 50% 70%; }
