@@ -128,6 +128,30 @@ document.querySelectorAll('.movie').forEach(card => card.onclick = () =>
   strip.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); addEventListener('load', ends); ends();
 }
 
+// ---------- Runaway Raccoon leaderboard: top 20 in a pop-up ----------
+{
+  const box = $('scores'), list = $('scoreslist'), note = $('scoresnote'), head = $('scoreshead');
+  const mine = () => { try { return (JSON.parse(localStorage.getItem('runaway-raccoon'))?.board || []).filter(e => typeof e?.name === 'string' && Number.isFinite(e.score)); } catch { return []; } };
+  const fill = (rows, title, text) => {
+    head.textContent = title; note.textContent = text; note.hidden = !text;
+    list.replaceChildren(...rows.slice(0, 20).map((row, i) => {
+      const li = document.createElement('li');
+      for (const [tag, t] of [['b', i + 1], ['span', row.name], ['strong', row.score.toLocaleString('en-US')]]) { const e = document.createElement(tag); e.textContent = t; li.append(e); }
+      return li;
+    }));
+    list.scrollTop = 0;
+  };
+  $('scoresbtn').onclick = async () => {
+    box.showModal();
+    if (!window.RunawayScores) return fill(mine(), 'Top scores on this device', mine().length ? 'The world leaderboard is coming soon.' : 'The world leaderboard is coming soon. Play a run to set the first score here!');
+    fill([], 'Top 20 in the world', 'Loading scores…');
+    try { const rows = await RunawayScores.top(20); fill(rows, 'Top 20 in the world', rows.length ? '' : 'No scores yet. Be the first!'); }
+    catch { fill(mine(), 'Top scores on this device', "The world leaderboard can't be reached right now. Check your internet and try again."); }
+  };
+  $('scoresclose').onclick = () => box.close();
+  box.onclick = e => { if (e.target === box) box.close(); };
+}
+
 // ---------- The video needs internet; everything else is saved for offline ----------
 $('playvideo').onclick = async () => {
   try { await fetch('https://www.youtube-nocookie.com/favicon.ico', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout?.(5000) }); }
