@@ -120,6 +120,14 @@ document.querySelectorAll('.movie').forEach(card => card.onclick = () =>
   viewer.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
 }
 
+// ---------- AURA photos: the arrows scroll the row ----------
+{
+  const strip = document.querySelector('.strip'), go = d => strip.scrollBy({ left: d * strip.clientWidth * .7, behavior: calm ? 'auto' : 'smooth' });
+  const ends = () => { $('back').disabled = strip.scrollLeft < 8; $('more').disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8; };
+  $('back').onclick = () => go(-1); $('more').onclick = () => go(1);
+  strip.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); addEventListener('load', ends); ends();
+}
+
 // ---------- The video needs internet; everything else is saved for offline ----------
 $('playvideo').onclick = async () => {
   try { await fetch('https://www.youtube-nocookie.com/favicon.ico', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout?.(5000) }); }
