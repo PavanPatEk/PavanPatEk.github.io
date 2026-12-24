@@ -49,14 +49,34 @@
     projects: ["Pavan's main projects:\n• AURA, glasses that turn obstacles into sound for blind people\n• Runaway Raccoon, a game you can play on this page\n• A handheld Pokémon battle on a breadboard\n• The Peninsula Barbell website", [['See them all', '#projects']], ['Tell me about AURA', 'Tell me about Runaway Raccoon']],
     nimbus: ["Nimbus is Pavan's corgi, and the police dog chasing Runaway the raccoon. He has his own website, Instagram, YouTube, and TikTok.", [['See his photos', '#nimbus'], ["Nimbus's website", 'https://pavanpatek.github.io/nimbustailedcorgi/']], ['Tell me about the game']],
     jessie: ["Jessie is Pavan's partner. He says he loves being the most annoying person in the world to her. :)", [['See their photo', '#about']], ['What does he do for fun?']],
-    contact: ['Email is best, or message him on LinkedIn or Instagram.', [EMAIL, LINKEDIN, ['Instagram', 'https://www.instagram.com/pavanpat3k/']], ['Resume']],
+    contact: ['You can contact Pavan directly via LinkedIn or email.', [EMAIL, LINKEDIN], ['Resume']],
     hobbies: ["When Pavan isn't building something, he's powerlifting, hanging out with Nimbus, or playing on his PlayStation.", [], ['Who is Nimbus?', 'What games does he like?']],
     favgames: ["Pavan's favorite PlayStation games are:\n1. Black Myth: Wukong\n2. God of War Ragnarök\n3. The Last of Us Part II", [['See his games', '#games']], ['What movies does he like?', 'Did he make a game?']],
     movies: ["Pavan's number one movie is Spider-Man 2, with Forrest Gump second and Inception third.", [['See his top 10', '#movies']], ['What games does he like?']],
     site: ['Pavan designed and launched this website. Once you have opened it with internet, it is saved on your device and works with no wifi or service. On an iPhone, use Share, then Add to Home Screen, to keep it like an app.', [], ['What else has he built?']],
     bot: ["I'm a small AI model trained to understand questions about Pavan. I run right on your device, so nothing you type is sent anywhere. I only know about Pavan and this website.", [], ['Who is Pavan?', 'What has he built?', 'Resume']],
   };
-  const lost = ["I don't know that one. I can tell you about Pavan's projects, experience, skills, or Nimbus. For anything else, email him.", [EMAIL], ['What has he built?', 'Where has he worked?', 'What are his skills?']];
+  // Questions it has no answer for: a best try first, then who to contact.
+  const NIMBUS = [['nimbustailedcorgi@gmail.com', 'mailto:nimbustailedcorgi@gmail.com'], ["Nimbus's Instagram", 'https://www.instagram.com/nimbustailedcorgi/']];
+  const firstSentence = s => (s.split('\n')[0].match(/^.*?[.!?](?=\s|$)/) || [s.split('\n')[0]])[0];
+  function sum(q) { // plain arithmetic, such as "what is 12 x 4?"
+    const m = q.toLowerCase().replace(/,(?=\d{3})/g, '').replace(/\btimes\b|\bmultiplied by\b|\u00d7/g, '*').replace(/(\d)\s*x\s*(?=\d)/g, '$1*').replace(/\bplus\b/g, '+').replace(/\bminus\b/g, '-').replace(/\bdivided by\b|\u00f7/g, '/')
+      .match(/^\s*(?:what'?s|what is|whats|calculate|solve)?\s*(-?\d+(?:\.\d+)?)\s*([-+*\/])\s*(-?\d+(?:\.\d+)?)\s*[=?.]*\s*$/);
+    if (!m) return null;
+    const a = +m[1], b = +m[3], v = { '+': a + b, '-': a - b, '*': a * b, '/': a / b }[m[2]];
+    return Number.isFinite(v) ? `That comes to ${(+v.toFixed(6)).toLocaleString('en-US', { maximumFractionDigits: 6 })}.` : null;
+  }
+  function tryAnyway(q, t, topic, sure) {
+    const dog = /\b(nimbus|corgi|dog|dogs|puppy|pup)\b/.test(t);
+    const now = new Date();
+    let first = "I'm not sure about that one, because I've only learned about Pavan and Nimbus so far.";
+    if (dog) first = "I'm not sure about that one, but Nimbus is Pavan's corgi, and his website and social pages show what he's been up to.";
+    else if (sum(q)) first = sum(q);
+    else if (/\bwhat time\b/.test(t)) first = `It's ${now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} where you are.`;
+    else if (/\b(what day|todays date|what is the date|what date)\b/.test(t)) first = `Today is ${now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}.`;
+    else if (topic !== 'other' && sure >= .22 && A[topic] && !['hello', 'thanks', 'bye'].includes(topic)) first = `My best guess is this: ${firstSentence(A[topic][0])}`;
+    say(first + (dog ? ' You can try to contact Nimbus directly via email or Instagram.' : ' You can try to contact Pavan directly via LinkedIn or email.'), dog ? NIMBUS : [LINKEDIN, EMAIL], dog ? ['Who is Nimbus?'] : ['What has he built?', 'Where has he worked?']);
+  }
 
   const log = $('chatlog'), form = $('chatform'), input = $('chatinput');
   let offered = false; // true right after asking about the resume
@@ -81,7 +101,9 @@
     }
     if (was && /^(n|no|nah|nope|not)\b/.test(t)) return say('No problem! What else would you like to know?', [], ['What has he built?', 'Who is Nimbus?']);
     const { topic, sure } = guess(q);
-    say(...(topic === 'other' || sure < .35 ? lost : A[topic]));
+    // A specific question about Nimbus (how he's doing, his age, his food) isn't answered by "who is Nimbus"
+    const detail = topic === 'nimbus' && /\b(how|when|why|where|old|age|birthday|eat|eats|food|treat|treats|toy|weigh|favorite|trick|tricks|breed|live|born)\b/.test(t);
+    if (topic === 'other' || sure < .35 || detail) tryAnyway(q, t, topic, sure); else say(...A[topic]);
   }
   function ask(q) {
     q = q.trim().slice(0, 300); if (!q) return;
