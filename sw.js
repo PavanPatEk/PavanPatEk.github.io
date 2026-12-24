@@ -1,13 +1,13 @@
 // Saves the whole site and the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'pavan-site-';
-const CACHE = PREFIX + 'f400c55d';
+const CACHE = PREFIX + '883502ed';
 const FILES = [
   './',
   'index.html',
-  'stylesheet.css',
-  'site.js',
-  'characters.js',
+  'stylesheet.css?v=1a702cd1',
+  'site.js?v=f2f49bc9',
+  'characters.js?v=9b33a87b',
   'fonts/lilita-one.woff2',
   'fonts/nunito.woff2',
   'images/capstone-second-place.webp',
@@ -38,12 +38,14 @@ const FILES = [
   'images/site-icon.png',
   'runaway-raccoon/',
   'runaway-raccoon/index.html',
-  'runaway-raccoon/config.js',
-  'runaway-raccoon/leaderboard.js',
+  'runaway-raccoon/config.js?v=8b20598e',
+  'runaway-raccoon/leaderboard.js?v=2dbade2b',
   'runaway-raccoon/manifest.webmanifest',
   'runaway-raccoon/icon-180.png',
   'runaway-raccoon/icon-192.png',
   'runaway-raccoon/icon-512.png',
+  'runaway-raccoon/config.js',
+  'runaway-raccoon/leaderboard.js',
 ];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
@@ -51,7 +53,7 @@ self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
-  const fresh = fetch(e.request).then(r => {
+  const fresh = fetch(e.request, { cache: 'no-cache' }).then(r => {
     if (r.status === 200) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {}); }
     return r;
   });
