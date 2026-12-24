@@ -159,7 +159,7 @@ function grow(){
       if(metres>60&&Math.random()<.2+.12*d){
         const up=Math.random()<.62?47:112;things.push({x,w:40,h:0,y,k:'squirrel',up});
         if(up>99)for(let i=0;i<3;i++)treats.push({x:x-14+i*34,y:y-22});
-      }else if(Math.random()<.45){
+      }else if(mode!=='menu'&&Math.random()<.45){ // no tall signs behind the title
         const w=R(66,112);things.push({x,w,h:195,y,high:true,k:pick(['sign','wash']),c:Math.random()*4|0});
         for(let i=0;i<3;i++)treats.push({x:x+w/2-26+i*26,y:y-16});
       }else{
