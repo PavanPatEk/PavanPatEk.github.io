@@ -44,7 +44,7 @@
     skills: ['Programming: C, C++, Python, Java, JavaScript, HTML, CSS, and SQL.\nData: Tableau, Power BI, Excel, and A/B testing.\nProduct: Agile, Scrum, Jira, Confluence, and QA oversight.'],
     certs: ['I have a General Sales Product certification from Micro Electronics Inc and one from AT&T Technology Academy.'],
     work: [`Here's where I've worked:\n• Software Developer, Peninsula Barbell and personal projects\n• Customer Service Representative, Micro Center\n• Teaching Assistant, UT Austin\n• Quality Engineering Intern, PHD Energy`],
-    hire: ['The best way to talk about work is to email me or message me on LinkedIn.', [EMAIL, LINKEDIN]],
+    hire: ['You can contact the real Pavan directly via LinkedIn or email.', [LINKEDIN, EMAIL]],
     gymsite: ['I designed, built, and launched the website for Peninsula Barbell, a San Francisco gym. Since then, website traffic is up 68% and profile views are up 34%.', [['See it on this page', '#gym'], ['Visit the site', 'https://peninsulabarbell.com/']]],
     microcenter: ['I was a Customer Service Representative at Micro Center in Austin from October to December 2026. I helped customers pick hardware for things like gaming and machine learning, and managed inventory.'],
     ta: ['I was a Teaching Assistant for Engineering Design and Problem Solving at UT Austin from November 2025 to December 2026. I mentored engineering teams and evaluated more than 200 projects.'],
@@ -103,25 +103,19 @@
 
   const log = $('chatlog'), form = $('chatform'), input = $('chatinput');
   let joking = false; // true while waiting for a guess at the joke
-  let offered = false; // true right after asking about the resume
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const linkTo = ([text, href]) => { const a = el('a', '', text); a.href = href; if (/^http|\.pdf$/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
   const bottom = () => { log.scrollTop = log.scrollHeight; };
-  function say(text, links = [], extra) {
-    const m = el('div', 'msg bot'); m.append(el('p', '', text)); if (extra) m.append(extra);
+  function say(text, links = []) {
+    const m = el('div', 'msg bot'); m.append(el('p', '', text));
     if (links.length) { const l = el('div', 'links'); l.append(...links.map(linkTo)); m.append(l); }
     log.append(m);
     // show the start of a long answer rather than its end
     log.scrollTop = Math.min(log.scrollHeight, m.offsetTop - 70);
   }
   function reply(q) {
-    const t = norm(q), was = offered, guessing = joking; offered = joking = false;
-    if (/\b(resumes?|cv|curriculum vitae)\b/.test(t)) { offered = true; return say('Would you like to see my resume?'); }
-    if (was && /^(y|ya|yes|yea|yeah|yep|yup|sure|ok|okay|please|of course|absolutely|definitely|show|i would|go ahead)\b/.test(t)) {
-      const a = el('a', 'paper'), i = el('img'); a.href = 'Pavan-Patel-Resume.pdf'; a.target = '_blank'; i.src = 'images/resume.webp'; i.width = 1200; i.height = 1553; i.alt = "Pavan's resume"; a.append(i);
-      return say("Here's my resume. Tap it to open the full PDF.", [['Open the resume', 'Pavan-Patel-Resume.pdf']], a);
-    }
-    if (was && /^(n|no|nah|nope|not)\b/.test(t)) return say('No problem! What else would you like to know?');
+    const t = norm(q), guessing = joking; joking = false;
+    if (/\b(resumes?|cv|curriculum vitae)\b/.test(t)) return say("My resume isn't on this website. You can contact the real Pavan directly via LinkedIn or email.", [LINKEDIN, EMAIL]);
     if (/\b(ssn|social security|card number|account number|cvv|passwords?)\b/.test(t)) return say("Haha, you can't have that.");
     const { topic, sure } = guess(q);
     // Any guess gets the punchline, unless they clearly moved on to a real question
