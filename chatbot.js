@@ -135,5 +135,5 @@
     log.append(el('div', 'msg me', q)); bottom(); reply(q);
   }
   form.onsubmit = e => { e.preventDefault(); ask(input.value); input.value = ''; };
-  say(...A.hello);
+  say('Ask me about my projects, my experience, or my corgi, Nimbus.', [], [BUILT, WORKED]);
 }
