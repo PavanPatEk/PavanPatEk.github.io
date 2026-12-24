@@ -392,3 +392,7 @@ p {
         font-size: 40px;
     }
 }
+
+/* Runaway Raccoon, playable right on the homepage */
+.game-frame { display: block; width: 100%; height: min(660px, 80vh); min-height: 420px; border: 1px solid #add8e6; border-radius: 4px; background: #0a1738; box-sizing: border-box; }
+@media (max-width: 850px) { .game-frame { height: 580px; } }
