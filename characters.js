@@ -63,26 +63,33 @@ function runaway(c,s){
   c.translate(7,-52+(air?0:S1(a*2)*.6));head(c,s.hurt?'hurt':'run');c.restore();
 }
 function nimbus(c,a,air){
-  const TAN='#d99b5c',W2='#fff6e6',s=Math.sin,b=air?0:Math.abs(s(a))*2.5,leg=(x,ph,f)=>{const k=air?(x>0?11:-11):s(a+ph)*9;limb(c,x,-13,x+k*.4,-8,x+k,air?-5:-2-Math.max(0,Math.cos(a+ph))*5,7,f)};
-  c.save();c.translate(0,-b);
-  for(let i=0;i<7;i++)ell(c,-27-i*3.4,-25-i*2.6-s(time*16)*i*.7,8.2-Math.abs(i-3)*.7,7.5-Math.abs(i-3)*.7,INK,0,0);
-  for(let i=0;i<7;i++)ell(c,-27-i*3.4,-25-i*2.6-s(time*16)*i*.7,6.6-Math.abs(i-3)*.7,6-Math.abs(i-3)*.7,i>4?W2:TAN,0,0);
-  leg(-17,2.6,'#b97f45');leg(14,.6,'#e8dcc8');
-  ell(c,-2,-21,27,13,TAN);ell(c,-19,-20,11,12,TAN,0,0);ell(c,1,-13.5,20,5,W2,0,0);ell(c,18,-22,10,12.5,W2,0,0);
-  leg(-13,0,TAN);leg(18,3.4,W2);
-  c.beginPath();c.moveTo(9,-31);c.quadraticCurveTo(17,-23,27,-25);c.strokeStyle=INK;c.lineWidth=6;c.stroke();c.strokeStyle='#3f8f6b';c.lineWidth=3.4;c.stroke();
-  c.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5,z=i%2?2.4:5.4;c.lineTo(20+s(q)*z,-19-Math.cos(q)*z)}c.closePath();c.fillStyle='#ffcf5c';c.fill();c.strokeStyle=INK;c.lineWidth=1.3;c.stroke();
-  c.translate(23,-39);
-  const ear=(x,t)=>{c.save();c.translate(x,-9);c.rotate(t+s(a)*.05);c.beginPath();c.moveTo(-7,2);c.quadraticCurveTo(-9,-16,-1,-25);c.quadraticCurveTo(8,-14,7,2);c.closePath();c.fillStyle=TAN;c.fill();c.strokeStyle=INK;c.lineWidth=1.6;c.lineJoin='round';c.stroke();c.beginPath();c.moveTo(-3.5,0);c.quadraticCurveTo(-5,-12,-1,-18);c.quadraticCurveTo(4,-11,3.5,0);c.fillStyle='#f0b8a4';c.fill();c.restore()};
-  ear(-10,-.38);ear(9,.3);
-  ell(c,0,0,16,14.5,TAN);
-  c.beginPath();c.moveTo(3,-14);c.quadraticCurveTo(10,-14,9,-12);c.lineTo(11,2);c.lineTo(2,3);c.closePath();c.fillStyle=W2;c.fill();
-  if(dog.woof>0||!air){ell(c,12,10,5.5,dog.woof>0?5.5:4,INK,0,0);ell(c,13,12,3,dog.woof>0?4.5:3.4,'#ff8d98',.2,0)}
-  ell(c,13,4.5,10,6,W2);ell(c,21,1.5,3.2,2.6,INK,0,0);
-  ell(c,1.5,-3,3,3.6,INK,0,0);ell(c,12.8,-3.5,2.4,3.3,INK,0,0);ell(c,2.3,-4.2,1,1,'#fff',0,0);ell(c,13.4,-4.6,.8,.8,'#fff',0,0);
-  c.lineWidth=2;c.strokeStyle=INK;c.beginPath();c.moveTo(-3,-9);c.lineTo(4,-7);c.moveTo(10,-7.4);c.lineTo(16,-9);c.stroke();
-  c.beginPath();c.moveTo(-9,-12);c.quadraticCurveTo(-13,-24,0,-24);c.quadraticCurveTo(16,-25,12,-12);c.closePath();c.fillStyle='#2f3f5c';c.fill();c.strokeStyle=INK;c.lineWidth=1.6;c.stroke();
-  ell(c,8,-11.5,11,2.8,'#1c2740',-.04);ell(c,4,-18,3,3.2,'#ffcf5c');
+  // the same Nimbus as on his own website, plus his police hat and star
+  const K='#2b1810',TAN='#d9853f',DEEP='#b56a2e',W2='#fff3df',BLUE='#5fb4e0',s=Math.sin,woof=dog.woof>0;
+  const el=(x,y,w,h,f,r=0,line=2.2)=>{c.beginPath();c.ellipse(x,y,w,h,r,0,7);if(line){c.strokeStyle=K;c.lineWidth=line*2;c.stroke()}c.fillStyle=f;c.fill()};
+  const lb=(x,y,X,Y,w,f,sock)=>{c.lineCap='round';for(const[q,k]of[[K,w+4],[f,w]]){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=q;c.lineWidth=k;c.stroke()}if(sock){c.beginPath();c.moveTo(x+(X-x)*.55,y+(Y-y)*.55);c.lineTo(X,Y);c.strokeStyle=W2;c.lineWidth=w;c.stroke()}};
+  const leg=(x,ph,f)=>{const k=air?(x>0?13:-13):s(a+ph)*11;lb(x,-15,x+k,(air?-6:-5)-Math.max(0,Math.cos(a+ph))*6,8.5,f,1)};
+  c.save();c.scale(.88,.88);c.translate(0,-(air?0:Math.abs(s(a))*3));
+  leg(-19,2.6,DEEP);leg(17,.6,DEEP);
+  // big bushy tail with a white tip
+  const wag=s(time*16)*.13,T=[...Array(15)].map((_,i)=>{const q=i/14,g=-1.2-q*3.5+wag*q*2,r=15-q*2;return[-36+Math.cos(g)*r-q*2,-48+s(g)*r+(1-q)*5,8+s(Math.min(1,q*1.5)*Math.PI*.8)*5.5-q*1.6]});
+  lb(-27,-30,-32,-43,11,TAN);T.forEach(p=>el(p[0],p[1],p[2],p[2],TAN));T.forEach((p,i)=>el(p[0],p[1],p[2],p[2],i>10?W2:TAN,0,0));
+  el(0,-26,33,15,TAN);c.save();c.beginPath();c.ellipse(0,-26,33,15,0,0,7);c.clip();el(2,-12,28,7,W2,0,0);el(31,-25,15,20,W2,0,0);
+  c.strokeStyle=BLUE;c.lineWidth=6;c.lineCap='butt';c.beginPath();c.moveTo(9,-44);c.quadraticCurveTo(14,-26,10,-8);c.moveTo(12,-31);c.lineTo(34,-27);c.stroke();c.restore();
+  leg(-15,0,TAN);leg(21,3.4,TAN);
+  c.save();c.translate(30,-46+(air?-2:s(a*2)*.8));
+  c.lineJoin='round';for(const[x,r]of[[-12,-.36],[10,.36]]){c.save();c.translate(x,-11);c.rotate(r);for(const[k,f]of[[1,TAN],[.55,'#f2a9a0']]){c.beginPath();c.moveTo(-8*k,3);c.quadraticCurveTo(-9*k,-15*k,-1,-25*k);c.quadraticCurveTo(9*k,-14*k,8*k,3);c.closePath();if(k===1){c.strokeStyle=K;c.lineWidth=4.4;c.stroke()}c.fillStyle=f;c.fill()}c.restore()}
+  el(0,0,18,16,TAN);
+  c.save();c.beginPath();c.ellipse(0,0,18,16,0,0,7);c.clip();c.fillStyle=W2;c.beginPath();c.moveTo(3,-17);c.quadraticCurveTo(9,-17,8,-9);c.quadraticCurveTo(8,-2,22,1);c.lineTo(22,20);c.lineTo(-6,20);c.quadraticCurveTo(-4,6,1,0);c.quadraticCurveTo(5,-8,3,-17);c.fill();c.restore();
+  el(11,12,woof?7:6,woof?7:5,K,0,0);el(12,14.5,3.6,woof?5.4:4.2,'#ff7f8d',.15,0);
+  el(14,5.6,10.5,6,W2,.05);el(22,2,4,3.2,K,0,0);el(9,5,9,5.4,W2,0,0);
+  for(const[x,w]of[[-1,3.2],[11.5,2.7]]){el(x,-4.6,w,4,K,0,0);el(x+.9,-6.1,1.2,1.2,'#fff',0,0)}
+  // police hat
+  c.beginPath();c.moveTo(-12,-12);c.quadraticCurveTo(-17,-27,0,-28);c.quadraticCurveTo(19,-28,15,-12);c.closePath();c.strokeStyle=K;c.lineWidth=4.4;c.stroke();c.fillStyle='#2f3f5c';c.fill();
+  el(5,-12,14.5,2.6,'#1c2740',-.03,1.8);el(4,-20,3.6,3.8,'#ffcf5c',0,1.4);
+  c.restore();
+  // police star on a necklace
+  c.beginPath();c.moveTo(15,-35);c.quadraticCurveTo(22,-24,37,-31);c.lineCap='round';c.strokeStyle=K;c.lineWidth=6.4;c.stroke();c.strokeStyle='#2f3f5c';c.lineWidth=3;c.stroke();
+  c.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5,z=i%2?3.6:8;c.lineTo(27+s(q)*z,-20-Math.cos(q)*z)}c.closePath();c.lineJoin='round';c.strokeStyle=K;c.lineWidth=3.6;c.stroke();c.fillStyle='#ffcf5c';c.fill();
   c.restore();
 }
 function squirrel(c){
