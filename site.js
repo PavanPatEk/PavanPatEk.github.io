@@ -48,7 +48,7 @@ function drawRoad(g, w, top, tall, shift) {
 
 // ---------- Menu: highlight the section being read ----------
 {
-  const links = [...document.querySelectorAll('nav a')], spots = links.map(a => document.querySelector(a.hash));
+  const links = [...document.querySelectorAll('nav a:not(.corner)')], spots = links.map(a => document.querySelector(a.hash));
   const mark = () => { let at = -1; spots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) at = i; }); links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
   addEventListener('scroll', mark, { passive: true }); mark();
 }

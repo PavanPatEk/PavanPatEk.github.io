@@ -164,3 +164,7 @@ dialog button { position: absolute; width: 56px; height: 56px; font-size: 2.2rem
 .light .play { background: #ffcf4d; outline-color: #33101c; } .light .strip { scrollbar-color: #6b0f1f #ffe2a0; }
 .light #viewer { color: #fff1d6; } .light #viewer button { color: #33101c; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+/* The site's icon in the top left corner */
+nav .corner { padding: 0; background: none; } nav .corner img { width: 2.6rem; height: 2.6rem; border-radius: 24%; }
+@media (min-width: 801px) { nav .corner { position: absolute; left: clamp(14px, 2vw, 40px); top: 50%; transform: translateY(-50%); } }
+@media (max-width: 800px) { nav .corner img { width: 2.1rem; height: 2.1rem; } nav { font-size: clamp(.74rem, 3.5vw, 1.05rem); } nav a:not(.corner) { padding: 6px clamp(3px, 1.3vw, 10px); } }
