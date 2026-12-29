@@ -340,8 +340,8 @@ function nimbus(c,a,air){
   c.save();c.scale(.88,.88);c.translate(0,-(air?0:Math.abs(s(a))*3));
   leg(-19,2.6,DEEP);leg(17,.6,DEEP);
   // big bushy tail with a white tip
-  const wag=s(time*16)*.13,T=[...Array(15)].map((_,i)=>{const q=i/14,g=-1.2-q*3.5+wag*q*2,r=15-q*2;return[-36+Math.cos(g)*r-q*2,-48+s(g)*r+(1-q)*5,8+s(Math.min(1,q*1.5)*Math.PI*.8)*5.5-q*1.6]});
-  lb(-27,-30,-32,-43,11,TAN);T.forEach(p=>el(p[0],p[1],p[2],p[2],TAN));T.forEach((p,i)=>el(p[0],p[1],p[2],p[2],i>10?W2:TAN,0,0));
+  const wag=s(time*16)*.09,T=[...Array(19)].map((_,i)=>{const q=i/18,g=1.15+q*4.9+wag*q*2,r=12-q*1.2;return[-34.5+Math.cos(g)*r+q*1.5,-43.5+s(g)*r,(6.5+s(Math.min(1,q*1.35+.12)*Math.PI*.86)*7-q*.8)*.9]});
+  T.forEach(p=>el(p[0],p[1],p[2],p[2],TAN));T.forEach((p,i)=>el(p[0],p[1],p[2],p[2],i>13?W2:TAN,0,0));
   el(0,-26,33,15,TAN);c.save();c.beginPath();c.ellipse(0,-26,33,15,0,0,7);c.clip();el(2,-12,28,7,W2,0,0);el(31,-25,15,20,W2,0,0);
   c.strokeStyle=BLUE;c.lineWidth=6;c.lineCap='butt';c.beginPath();c.moveTo(9,-44);c.quadraticCurveTo(14,-26,10,-8);c.moveTo(12,-31);c.lineTo(34,-27);c.stroke();c.restore();
   leg(-15,0,TAN);leg(21,3.4,TAN);
