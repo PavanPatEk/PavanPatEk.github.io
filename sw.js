@@ -1,7 +1,7 @@
 // Saves the whole site and the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'pavan-site-';
-const CACHE = PREFIX + 'f1c3d2a7';
+const CACHE = PREFIX + 'b7e41c05';
 const FILES = [
   './',
   'index.html',
@@ -43,7 +43,7 @@ const FILES = [
   'images/nimbus-4.webp',
   'images/nimbus-5-small.webp',
   'images/nimbus-5.webp',
-  'images/nimbus-website.webp',
+  'images/nimbus-website.webp?v=2',
   'images/pavan-and-jessie.webp',
   'images/peninsula-barbell.webp',
   'images/pokemon-video.webp',
