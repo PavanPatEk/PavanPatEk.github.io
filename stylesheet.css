@@ -169,3 +169,5 @@ nav .corner { padding: 0; background: none; } nav .corner img { width: 2.6rem; h
 @media (min-width: 801px) { nav .corner { position: absolute; left: clamp(14px, 2vw, 40px); top: 50%; transform: translateY(-50%); } }
 @media (max-width: 800px) { nav .corner img { width: 2.1rem; height: 2.1rem; } nav { font-size: clamp(.74rem, 3.5vw, 1.05rem); } nav a:not(.corner) { padding: 6px clamp(3px, 1.3vw, 10px); } }
 .msg.typing p { opacity: .6; letter-spacing: 2px; animation: pulse 1s ease-in-out infinite alternate; } @keyframes pulse { from { opacity: .3; } to { opacity: .8; } }
+
+.lifts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0; max-width: 60rem; } .lifts div { padding: 18px 20px; border-radius: 22px; background: var(--panel); } .lifts span { display: block; font-weight: 800; color: var(--blue); } .lifts b { font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.1 Lilita, sans-serif; } .lifts .total { background: var(--moon); color: var(--night); } .lifts .total span { color: var(--night); } #lifting .wip { margin-top: 22px; opacity: .85; } @media (max-width: 700px) { .lifts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
