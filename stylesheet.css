@@ -103,7 +103,7 @@ footer { padding: 8px 20px 44px; text-align: center; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; font-weight: 800; } .links a { padding: 4px 0; }
 #chatform { display: flex; gap: 12px; padding: 14px; border-top: 2px solid var(--panel); } #chatinput { flex: 1; font: inherit; color: var(--night); background: var(--moon); border: 0; border-radius: 16px; padding: 12px 18px; } #chatinput::placeholder { color: #55607a; opacity: 1; }
 #chatform button { padding: 0 26px; border-radius: 16px; background: var(--blue); color: var(--night); font: 400 1.2rem Lilita, sans-serif; }
-#nimbus .btn { margin-top: 24px; } #projects .award { margin: 4px 0 26px; }
+#nimbus .btn { margin-top: 24px; } #aura .award { margin: 4px 0 26px; }
 .games { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .games li { display: flex; align-items: center; gap: 1.4rem; padding: 1.6rem; border-radius: 24px; background: var(--panel); } .games b { font: 400 5.5rem/1 Lilita, sans-serif; } .games h3 { margin: 0 0 4px; font-size: 1.75rem; } .games p { margin: 0; }
 #movies { margin-top: clamp(40px, 7svh, 90px); }
@@ -127,7 +127,7 @@ dialog button { position: absolute; width: 56px; height: 56px; font-size: 2.2rem
   .two.show { grid-template-columns: 2fr 3fr; } .two.video { grid-template-columns: 3fr 2fr; } .two.chat { grid-template-columns: 2fr 5fr; }
   p { font-size: 1.15em; } .hello p { font-size: 1.6rem; } .hello .iam { font-size: 2.2rem; } .two h2 { font-size: clamp(2.3rem, 4vw, 4.4rem); }
   #about .photo img { aspect-ratio: auto; height: calc(var(--page) - 2 * clamp(40px, 6svh, 90px) - 4rem); object-position: 50% 58%; }
-  #about div > p { font-size: 1.5rem; } #projects .half p:not(.award) { font-size: clamp(1.1rem, 1.5vw, 1.5rem); } #projects .half p:not(.award) { margin-bottom: 1.1em; } #projects h3 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); } #projects .award { margin: 0 0 1.6rem; }
+  #about div > p { font-size: 1.5rem; } #aura .half p:not(.award) { font-size: clamp(1.1rem, 1.5vw, 1.5rem); } #aura .half p:not(.award) { margin-bottom: 1.1em; } #aura h3 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); } #aura .award { margin: 0 0 1.6rem; }
   .team { position: relative; align-self: stretch; min-height: min(calc(var(--page) - 2 * clamp(40px, 6svh, 90px)), 46vw); } .team img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 70%; }
   .site img { max-height: calc(var(--page) - 5rem); object-fit: cover; object-position: top; }
   .tube { aspect-ratio: auto; height: min(calc(var(--page) - 5rem), 34vw); }
@@ -171,3 +171,4 @@ nav .corner { padding: 0; background: none; } nav .corner img { width: 2.6rem; h
 .msg.typing p { opacity: .6; letter-spacing: 2px; animation: pulse 1s ease-in-out infinite alternate; } @keyframes pulse { from { opacity: .3; } to { opacity: .8; } }
 
 .lifts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0; max-width: 60rem; } .lifts div { padding: 18px 20px; border-radius: 22px; background: var(--panel); } .lifts span { display: block; font-weight: 800; color: var(--blue); } .lifts b { font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.1 Lilita, sans-serif; } .lifts .total { background: var(--moon); color: var(--night); } .lifts .total span { color: var(--night); } #lifting .wip { margin-top: 22px; opacity: .85; } @media (max-width: 700px) { .lifts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#game { scroll-margin-top: calc(var(--nav) + 20px); }

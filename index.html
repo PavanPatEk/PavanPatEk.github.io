@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-title" content="Pavan Patel">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=369102e2">
+  <link rel="stylesheet" href="stylesheet.css?v=643c7747">
   <script>try { if (localStorage.getItem('site-theme') === 'light') { document.documentElement.classList.add('light'); document.querySelector('meta[name=theme-color]').content = '#ffd057'; } } catch {}</script>
   <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('loading');</script>
 </head>
@@ -64,10 +64,18 @@
 
     <div class="road"></div>
 
-    <section id="projects"><div class="wrap">
+    <section id="projects"><div class="wrap" id="game">
+      <h2>My projects</h2>
+      <h3 class="title">Runaway Raccoon</h3>
+      <p>Runaway stole the doughnuts, and Officer Nimbus wants them back! Jump the rooftops of Paris, dive under signs, and watch out for flying squirrels.</p>
+      <iframe class="play" src="runaway-raccoon/index.html" title="Play Runaway Raccoon" allow="autoplay; fullscreen"></iframe>
+      <p class="under"><a href="runaway-raccoon/index.html">Play full screen</a> <span id="offline" role="status"></span></p>
+      <button id="scoresbtn" aria-label="Leaderboard, see the top 20" aria-haspopup="dialog"><span class="rgb" aria-hidden="true">LEADERBOARD</span><span class="hint" aria-hidden="true">Tap to see the top 20 in the world</span></button>
+    </div></section>
+
+    <section id="aura"><div class="wrap">
       <div class="two half">
         <div>
-          <h2>My projects</h2>
           <p class="award">Second place, UT Austin ECE Capstone Design Showcase, Fall 2026</p>
           <h3 class="title">AURA</h3>
           <p>AURA (Audio-Assisted User Ranging &amp; Awareness System) is a pair of glasses that helps blind people know what's around them by turning nearby obstacles into sound. My team designed and prototyped it for our senior design project, because white canes and guide dogs can miss hazards higher off the ground.</p>
@@ -86,12 +94,13 @@
       <div class="arrows"><button id="back" aria-label="Scroll photos back">&#10094;</button><button id="more" aria-label="Scroll photos forward">&#10095;</button></div>
     </div></section>
 
-    <section id="game"><div class="wrap">
-      <h3 class="title">Runaway Raccoon</h3>
-      <p>Runaway stole the doughnuts, and Officer Nimbus wants them back! Jump the rooftops of Paris, dive under signs, and watch out for flying squirrels.</p>
-      <iframe class="play" src="runaway-raccoon/index.html" title="Play Runaway Raccoon" allow="autoplay; fullscreen"></iframe>
-      <p class="under"><a href="runaway-raccoon/index.html">Play full screen</a> <span id="offline" role="status"></span></p>
-      <button id="scoresbtn" aria-label="Leaderboard, see the top 20" aria-haspopup="dialog"><span class="rgb" aria-hidden="true">LEADERBOARD</span><span class="hint" aria-hidden="true">Tap to see the top 20 in the world</span></button>
+    <section id="gym"><div class="wrap two show">
+      <div>
+        <h3 class="title">Peninsula Barbell</h3>
+        <p>I trained at this San Francisco powerlifting gym and noticed it had no real online presence, so I volunteered to design, build, and launch its website. Since it went live, site traffic is up 68%, profile views are up 34%, and location inquiries are up 15%.</p>
+        <a class="btn" href="https://peninsulabarbell.com/" target="_blank" rel="noopener">Visit the site</a>
+      </div>
+      <a class="site" href="https://peninsulabarbell.com/" target="_blank" rel="noopener"><img src="images/peninsula-barbell.webp?v=2" width="1374" height="848" alt="The Peninsula Barbell homepage, with a lifter squatting in front of a graffiti mural beside the words Hit your PB&#39;s @ Peninsula Barbell"></a>
     </div></section>
 
     <section id="pokemon"><div class="wrap two video">
@@ -103,15 +112,6 @@
         <p class="award">Second place out of 10+ teams, ECE 319K design competition</p>
         <a class="btn" href="https://www.youtube.com/watch?v=_KXPqMFTtrc" target="_blank" rel="noopener">Watch on YouTube</a>
       </div>
-    </div></section>
-
-    <section id="gym"><div class="wrap two show">
-      <div>
-        <h3 class="title">Peninsula Barbell</h3>
-        <p>I trained at this San Francisco powerlifting gym and noticed it had no real online presence, so I volunteered to design, build, and launch its website. Since it went live, site traffic is up 68%, profile views are up 34%, and location inquiries are up 15%.</p>
-        <a class="btn" href="https://peninsulabarbell.com/" target="_blank" rel="noopener">Visit the site</a>
-      </div>
-      <a class="site" href="https://peninsulabarbell.com/" target="_blank" rel="noopener"><img src="images/peninsula-barbell.webp?v=2" width="1374" height="848" alt="The Peninsula Barbell homepage, with a lifter squatting in front of a graffiti mural beside the words Hit your PB&#39;s @ Peninsula Barbell"></a>
     </div></section>
 
     <div class="road"></div>
@@ -211,6 +211,6 @@
   <script src="runaway-raccoon/config.js?v=8b20598e"></script>
   <script src="runaway-raccoon/leaderboard.js?v=78568dfe"></script>
   <script src="site.js?v=ddfcb393"></script>
-  <script src="chatbot.js?v=691bd707"></script>
+  <script src="chatbot.js?v=46b94a41"></script>
 </body>
 </html>
