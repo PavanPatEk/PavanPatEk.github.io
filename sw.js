@@ -45,7 +45,7 @@ const FILES = [
   'images/nimbus-5.webp',
   'images/nimbus-website.webp?v=4',
   'images/pavan-and-jessie.webp',
-  'images/peninsula-barbell.webp',
+  'images/peninsula-barbell.webp?v=2',
   'images/pokemon-video.webp',
   'images/favicon.png',
   'runaway-raccoon/',
