@@ -74,7 +74,41 @@
     start: ["You can ask me about my projects, my favorite things, or my corgi, Nimbus. You can also ask me for a joke!"],
     smart: ["As smart as Pavan made me out to be. If you want me to be able to answer certain questions, please send your questions, or screenshots of them, to Pavan via LinkedIn or email!", [LINKEDIN, EMAIL]],
     bot: ["I'm Clone, an AI version of Pavan, not the real one. I answer the way he would, using what he's told me. I run right on your device, so nothing you type is sent anywhere."],
+    // Newer topics, from what Pavan shared about his life
+    funko: ["I collect Funko Pops! I love the idea of a whole wall covered in characters, especially ones that stand for never giving up. Honestly, I don't know anyone else with a wall like that."],
+    shows: ["BoJack Horseman honestly changed the way I think, and Daredevil is one of my favorite shows of all time. Both are just beautifully made, from the colors to how the dialogue is written and delivered.", [['See my top 10 movies', '#movies']]],
+    happy: ["Honestly, it's simple: getting to pet Nimbus and spend time with Jessie. That's what I care about most. Meaningful work and powerlifting are just bonus points on top."],
+    smalljoy: ["A good phone wallpaper, honestly. Mine is Jessie and me at the Grand Canyon, and every time I see it, it reminds me to slow down, breathe, and actually live life."],
+    friends: ["I honestly don't know what my friends would say! I'm a little all over the place. My priorities shift depending on the time of year, but powerlifting and my family with Jessie and Nimbus always stay on top."],
   };
+  // Other ways of saying the same answer, so Clone doesn't repeat itself word for word.
+  const MORE = {
+    hello: ["Hey! I'm Clone, Pavan's AI twin. Ask me anything, like what I'm into, what I've built, or about Nimbus.", "Hi there! I'm Clone, the AI version of Pavan. Want to hear about my projects, my corgi, or my Funko Pop collection?"],
+    thanks: ["Of course! Ask me anything else.", "Anytime! What else do you want to know?"],
+    hobbies: ["Outside of building things, you'll find me powerlifting, hanging out with Nimbus, gaming on my PlayStation, or adding to my Funko Pop wall.", "Powerlifting, PlayStation, Funko Pops, and a lot of time with Nimbus and Jessie."],
+    funko: ["Funko Pops are my weird obsession LOL. For me it's less about chasing exclusives and more about getting them signed and putting them up on the wall.", "I'm a big Funko Pop collector. Jessie and I are even planning a trip to San Diego Comic-Con, mostly to get some Pops signed. Just cool to have, y'know?"],
+    shows: ["Daredevil and BoJack Horseman. I'm big on storytelling, and those two nail it. Dragon Ball's up there too, but it's way too long to recommend LOL.", "If I had to pick the show that shifted how I see things, it's BoJack Horseman. For pure enjoyment, Daredevil."],
+    happy: ["My perfect day is just Nimbus and Jessie. Everything else, like work I'm passionate about or a good lifting session, is extra.", "What keeps me going? Jessie and Nimbus, hands down. The rest is a bonus."],
+    smalljoy: ["Little things like my lock screen. It's a photo of Jessie and me looking out over the Grand Canyon, and it takes me right back there.", "Honestly, a great phone wallpaper. Mine is from the Grand Canyon with Jessie, and it's a reminder that life is meant to be lived."],
+  };
+  const used = {}; // topic: answers already given, so a repeat question gets a fresh one
+  function answer(topic) {
+    const all = [A[topic][0], ...(MORE[topic] || [])];
+    let left = all.filter(a => !(used[topic] || []).includes(a));
+    if (!left.length) { const prev = (used[topic] || []).slice(-1); used[topic] = []; left = all.length > 1 ? all.filter(a => !prev.includes(a)) : all; }
+    const pick = left[Math.floor(Math.random() * left.length)];
+    (used[topic] = used[topic] || []).push(pick);
+    return [pick, A[topic][1] || []];
+  }
+  // Topics Clone learned after its text model was trained, matched by what the question mentions
+  const NEWER = [
+    ['funko', /\b(funko|funkos|pops? collection|collect(ion|ing)?|comic ?con|sdcc)\b/],
+    ['shows', /\b(tv|tv shows?|favou?rite shows?|fav shows?|shows? do you|series|bojack|daredevil|dragon ?ball|anime|binge)\b/],
+    ['friends', /\bfriends? (would )?(describe|think|say)\b|\bhow would (your )?friends\b/],
+    ['smalljoy', /\b(wallpaper|lock ?screen|small things?|little things?|makes? your day|brightens? your day)\b/],
+    ['happy', /\b(perfect day|day off|happy|happiest|happiness|keeps? you going|care about most|matters? most to you)\b/],
+  ];
+  let last = null; // the last topic answered, for "tell me more"
   // Questions it has no answer for: a best try first, then who to contact.
   const NIMBUS = [['nimbustailedcorgi@gmail.com', 'mailto:nimbustailedcorgi@gmail.com'], ["Nimbus's Instagram", 'https://www.instagram.com/nimbustailedcorgi/']];
   const firstSentence = s => (s.split('\n')[0].match(/^.*?[.!?](?=\s|$)/) || [s.split('\n')[0]])[0];
@@ -116,12 +150,16 @@
     const { topic, sure } = guess(q);
     // Any guess gets the punchline, unless they clearly moved on to a real question
     if (guessing && !(t.split(' ').length > 3 && sure > .6 && !['other', 'food', 'joke', 'bot'].includes(topic))) return say(/\bchips?\b/.test(t) ? 'Chips! You got it!' : 'Chips!');
+    // "Tell me more" or "why?" after an answer gets another take on the same topic
+    if (last && /^(tell me more|tell me more about that|more|go on|why|really|elaborate|say more|keep going|explain|explain more)$/.test(t) && MORE[last]) return say(...answer(last));
+    const newer = NEWER.find(([, re]) => re.test(t));
+    if (newer) { last = newer[0]; return say(...answer(newer[0])); }
     if (topic === 'joke' && sure >= .35) { joking = true; return say("What's a computer's favorite snack?"); }
     // A specific question about Nimbus (how he's doing, his age, his food) isn't answered by "who is Nimbus"
     const aboutDog = /\b(nimbuss?|corgis?|dogs?|puppy|pup)\b/.test(t) && ['food', 'nickname', 'describe', 'grewup', 'strengths', 'weakness', 'funfact', 'hobbies', 'music', 'travel', 'favgames', 'movies', 'education', 'work', 'inspire'].includes(topic);
     const detail = aboutDog || topic === 'nimbus' && /\b(how|when|why|where|old|age|birthday|eat|eats|food|treat|treats|toy|weigh|favorite|trick|tricks|breed|live|born)\b/.test(t)
       || topic === 'hobbies' && /\b(bench|squat|deadlift|how much|how strong|max|pr|prs|total)\b/.test(t); // his numbers aren't known yet
-    if (!A[topic] || sure < .35 || detail) tryAnyway(q, t, topic, sure); else say(...A[topic]);
+    if (!A[topic] || sure < .35 || detail) { last = null; tryAnyway(q, t, topic, sure); } else { last = topic; say(...answer(topic)); }
   }
   function ask(q) {
     q = q.trim().slice(0, 300); if (!q) return;
