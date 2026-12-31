@@ -1,16 +1,16 @@
 // Saves the whole site and the game on the visitor's device so it works with no internet.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'pavan-site-';
-const CACHE = PREFIX + 'f2c38865';
+const CACHE = PREFIX + '35c437ce';
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
   'aura-poster.pdf',
-  'stylesheet.css?v=c0db5e1f',
+  'stylesheet.css?v=2fa84cae',
   'site.js?v=ddfcb393',
   'characters.js?v=38fa3b61',
-  'chatbot.js?v=37db877b',
+  'chatbot.js?v=691bd707',
   'fonts/lilita-one.woff2',
   'fonts/nunito.woff2',
   'images/app-icon-180.png',
